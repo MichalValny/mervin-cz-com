@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "fetch:instagram": "python3 scripts/fetch-instagram.py",
-    "build": "python3 scripts/fetch-instagram.py && astro build",
+    "build": "python3 scripts/fetch-instagram.py && python3 scripts/generate-upload-posts-list.py && astro build",
     "preview": "astro preview",
     "scrape": "python3 scripts/scrape-content.py",
     "deploy:aws": "bash scripts/deploy-aws.sh"

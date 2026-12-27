@@ -2,7 +2,7 @@ name: Upload post
 
 on:
   repository_dispatch:
-    types: [process-upload]
+    types: [process-upload, process-edit]
   workflow_dispatch:
     inputs:
       upload_id:
@@ -13,6 +13,14 @@ on:
         description: Upload author username
         required: true
         type: string
+      mode:
+        description: Processing mode (new upload or edit text)
+        required: false
+        type: choice
+        options:
+          - upload
+          - edit
+        default: upload
 
 permissions:
   contents: write
@@ -24,6 +32,7 @@ jobs:
     env:
       UPLOAD_ID: ${{ github.event.inputs.upload_id || github.event.client_payload.upload_id }}
       UPLOAD_AUTHOR: ${{ github.event.inputs.author || github.event.client_payload.author }}
+      DISPATCH_ACTION: ${{ github.event.action || 'process-upload' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,7 +62,13 @@ jobs:
           echo "Bucket: ${UPLOAD_S3_BUCKET}"
           echo "Prefix: ${UPLOAD_S3_PREFIX}"
           echo "Upload ID: ${UPLOAD_ID}"
-          python3 scripts/process-upload.py "$UPLOAD_ID" > upload-result.json
+          echo "Dispatch action: ${DISPATCH_ACTION}"
+          MANUAL_MODE="${{ github.event.inputs.mode }}"
+          if [ "$DISPATCH_ACTION" = "process-edit" ] || [ "$MANUAL_MODE" = "edit" ]; then
+            python3 scripts/process-edit.py "$UPLOAD_ID" > upload-result.json
+          else
+            python3 scripts/process-upload.py "$UPLOAD_ID" > upload-result.json
+          fi
           cat upload-result.json
           {
             echo 'result<<UPLOAD_RESULT'
@@ -63,25 +78,41 @@ jobs:
 
       - name: Create pull request
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.UPLOAD_GITHUB_TOKEN != '' && secrets.UPLOAD_GITHUB_TOKEN || github.token }}
         run: |
           SLUG="$(jq -r '.slug' upload-result.json)"
           TITLE="$(jq -r '.title' upload-result.json)"
+          MODE="$(jq -r '.mode // "new-post"' upload-result.json)"
           BRANCH="upload/${SLUG}-${UPLOAD_ID}"
-          BODY="$(printf '%s\n' \
-            "Automatický upload od **${UPLOAD_AUTHOR}**." \
-            "" \
-            "Upload ID: \`${UPLOAD_ID}\`" \
-            "" \
-            "Po kontrole prosím sloučte tento PR. Deploy proběhne automaticky.")"
+          if [ "$MODE" = "edit-text" ]; then
+            PR_TITLE="Edit text: ${TITLE}"
+            BODY="$(printf '%s\n' \
+              "Automatická úprava textu od **${UPLOAD_AUTHOR}**." \
+              "" \
+              "Článek: \`${SLUG}\`" \
+              "Upload ID: \`${UPLOAD_ID}\`" \
+              "" \
+              "Mění se pouze \`src/content/posts/${SLUG}.html\`." \
+              "Po kontrole prosím sloučte tento PR. Deploy proběhne automaticky.")"
+            PATHS="src/content/posts/${SLUG}.html"
+          else
+            PR_TITLE="Upload: ${TITLE}"
+            BODY="$(printf '%s\n' \
+              "Automatický upload od **${UPLOAD_AUTHOR}**." \
+              "" \
+              "Upload ID: \`${UPLOAD_ID}\`" \
+              "" \
+              "Po kontrole prosím sloučte tento PR. Deploy proběhne automaticky.")"
+            PATHS="src/data/posts.json src/content/posts public/galleries"
+          fi
           git lfs install
           git checkout -b "$BRANCH"
-          git add src/data/posts.json src/content/posts public/galleries
+          git add $PATHS
           git -c user.name='Mervin Upload Bot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m "Upload: ${TITLE} (${UPLOAD_AUTHOR})"
+            commit -m "${PR_TITLE} (${UPLOAD_AUTHOR})"
           git push origin "$BRANCH"
           gh pr create \
             --base main \
             --head "$BRANCH" \
-            --title "Upload: ${TITLE}" \
+            --title "$PR_TITLE" \
             --body "$BODY"

@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
 import { getConfig, validateConfig } from './config.mjs';
 import { createSessionToken, readBearerToken, verifyCredentials, verifySessionToken } from './auth.mjs';
-import { triggerUploadWorkflow } from './github.mjs';
+import { triggerProcessWorkflow } from './github.mjs';
 import {
-  buildPhotoKey,
+  buildGalleryPhotoKey,
   createPresignedPutUrl,
   getJson,
   objectExists,
@@ -42,13 +42,91 @@ function requireUser(event, config) {
   return { username };
 }
 
-function validateSubmitPayload(body, config) {
+function validateFileEntry(file, config) {
+  const name = String(file?.name ?? '').trim();
+  const size = Number(file?.size ?? 0);
+  const type = String(file?.type ?? '').trim();
+  if (!name) {
+    return { error: 'Každá fotografie musí mít název souboru.' };
+  }
+  if (!Number.isFinite(size) || size <= 0) {
+    return { error: `Neplatná velikost souboru: ${name}` };
+  }
+  if (size > config.maxFileBytes) {
+    return { error: `Soubor ${name} je příliš velký (max ${Math.round(config.maxFileBytes / (1024 * 1024))} MB).` };
+  }
+  if (!type.startsWith('image/')) {
+    return { error: `Soubor ${name} není obrázek.` };
+  }
+  return {
+    value: {
+      name,
+      size,
+      type,
+    },
+  };
+}
+
+function normalizeGalleriesInput(body) {
+  const galleriesInput = Array.isArray(body?.galleries) ? body.galleries : null;
+  if (galleriesInput && galleriesInput.length > 0) {
+    return galleriesInput.map((gallery) => ({
+      galleryTitle: String(gallery?.galleryTitle ?? '').trim(),
+      gallerySlug: String(gallery?.gallerySlug ?? '').trim(),
+      files: Array.isArray(gallery?.files) ? gallery.files : [],
+    }));
+  }
+
+  const legacyFiles = Array.isArray(body?.files) ? body.files : [];
+  if (legacyFiles.length === 0) {
+    return [];
+  }
+
+  const title = String(body?.title ?? '').trim();
+  const galleryTitle = String(body?.galleryTitle ?? '').trim();
+  return [
+    {
+      galleryTitle: galleryTitle || title,
+      gallerySlug: '',
+      files: legacyFiles,
+    },
+  ];
+}
+
+function validateEditTextPayload(body) {
+  const postSlug = String(body?.postSlug ?? '').trim();
+  const text = String(body?.text ?? '').trim();
+  const title = String(body?.title ?? '').trim();
+
+  if (!postSlug) {
+    return { error: 'Vyberte článek k úpravě.' };
+  }
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(postSlug)) {
+    return { error: 'Neplatný identifikátor článku.' };
+  }
+  if (!text) {
+    return { error: 'Vyplňte text článku.' };
+  }
+  if (!title) {
+    return { error: 'Chybí název článku pro PR.' };
+  }
+
+  return {
+    value: {
+      mode: 'edit-text',
+      postSlug,
+      text,
+      title,
+    },
+  };
+}
+
+function validateNewPostPayload(body, config) {
   const title = String(body?.title ?? '').trim();
   const categorySlug = String(body?.categorySlug ?? '').trim();
   const date = String(body?.date ?? '').trim();
   const text = String(body?.text ?? '').trim();
-  const galleryTitle = String(body?.galleryTitle ?? '').trim();
-  const files = Array.isArray(body?.files) ? body.files : [];
+  const galleries = normalizeGalleriesInput(body);
 
   if (!title || title.length < 3) {
     return { error: 'Vyplňte nadpis článku (alespoň 3 znaky).' };
@@ -62,45 +140,68 @@ function validateSubmitPayload(body, config) {
   if (!text) {
     return { error: 'Vyplňte text článku.' };
   }
-  if (files.length === 0) {
-    return { error: 'Přidejte alespoň jednu fotografii.' };
-  }
-  if (files.length > config.maxFiles) {
-    return { error: `Maximum je ${config.maxFiles} fotografií.` };
+  if (galleries.length === 0) {
+    return { error: 'Přidejte alespoň jednu galerii.' };
   }
 
-  for (const file of files) {
-    const name = String(file?.name ?? '').trim();
-    const size = Number(file?.size ?? 0);
-    const type = String(file?.type ?? '').trim();
-    if (!name) {
-      return { error: 'Každá fotografie musí mít název souboru.' };
+  let totalFiles = 0;
+  const normalizedGalleries = [];
+
+  for (let galleryIndex = 0; galleryIndex < galleries.length; galleryIndex += 1) {
+    const gallery = galleries[galleryIndex];
+    const galleryTitle = gallery.galleryTitle || `${title} — galerie ${galleryIndex + 1}`;
+    const files = gallery.files;
+
+    if (files.length === 0) {
+      return { error: `Galerie „${galleryTitle}“ musí mít alespoň jednu fotografii.` };
     }
-    if (!Number.isFinite(size) || size <= 0) {
-      return { error: `Neplatná velikost souboru: ${name}` };
+
+    const normalizedFiles = [];
+    for (const file of files) {
+      const validated = validateFileEntry(file, config);
+      if (validated.error) {
+        return validated;
+      }
+      normalizedFiles.push(validated.value);
     }
-    if (size > config.maxFileBytes) {
-      return { error: `Soubor ${name} je příliš velký (max ${Math.round(config.maxFileBytes / (1024 * 1024))} MB).` };
-    }
-    if (!type.startsWith('image/')) {
-      return { error: `Soubor ${name} není obrázek.` };
-    }
+
+    totalFiles += normalizedFiles.length;
+    normalizedGalleries.push({
+      galleryTitle,
+      gallerySlug: gallery.gallerySlug || undefined,
+      files: normalizedFiles,
+    });
+  }
+
+  if (totalFiles > config.maxFiles) {
+    return { error: `Maximum je ${config.maxFiles} fotografií celkem.` };
   }
 
   return {
     value: {
+      mode: 'new-post',
       title,
       categorySlug,
       date,
       text,
-      galleryTitle: galleryTitle || title,
-      files: files.map((file) => ({
-        name: String(file.name).trim(),
-        size: Number(file.size),
-        type: String(file.type).trim(),
-      })),
+      galleries: normalizedGalleries,
     },
   };
+}
+
+function validatePreparePayload(body, config) {
+  const mode = String(body?.mode ?? 'new-post').trim();
+  if (mode === 'edit-text') {
+    return validateEditTextPayload(body);
+  }
+  return validateNewPostPayload(body, config);
+}
+
+function collectPhotoKeysFromMeta(meta) {
+  if (Array.isArray(meta.galleries) && meta.galleries.length > 0) {
+    return meta.galleries.flatMap((gallery) => gallery.photoKeys ?? []);
+  }
+  return meta.photoKeys ?? [];
 }
 
 async function handleLogin(event, config) {
@@ -127,7 +228,7 @@ async function handlePrepare(event, config) {
   }
 
   const body = parseBody(event);
-  const validated = validateSubmitPayload(body, config);
+  const validated = validatePreparePayload(body, config);
   if (validated.error) {
     return jsonResponse(400, { error: validated.error }, event.headers?.origin, config.allowedOrigins);
   }
@@ -135,6 +236,26 @@ async function handlePrepare(event, config) {
   const uploadId = crypto.randomUUID();
   const prefix = uploadPrefix(config.prefix, uploadId);
   const metaKey = `${prefix}/meta.json`;
+
+  if (validated.value.mode === 'edit-text') {
+    const uploadMeta = {
+      uploadId,
+      author: auth.username,
+      createdAt: new Date().toISOString(),
+      storageBucket: config.bucket,
+      storagePrefix: config.prefix,
+      metaKey,
+      status: 'preparing',
+      ...validated.value,
+    };
+    await putJson(config.bucket, metaKey, uploadMeta);
+    return jsonResponse(200, {
+      uploadId,
+      uploads: [],
+      mode: 'edit-text',
+    }, event.headers?.origin, config.allowedOrigins);
+  }
+
   const uploadMeta = {
     uploadId,
     author: auth.username,
@@ -142,20 +263,42 @@ async function handlePrepare(event, config) {
     storageBucket: config.bucket,
     storagePrefix: config.prefix,
     metaKey,
-    ...validated.value,
-    photoKeys: [],
+    status: 'preparing',
+    mode: 'new-post',
+    title: validated.value.title,
+    categorySlug: validated.value.categorySlug,
+    date: validated.value.date,
+    text: validated.value.text,
+    galleries: [],
   };
 
   const uploads = [];
-  for (let index = 0; index < validated.value.files.length; index += 1) {
-    const file = validated.value.files[index];
-    const key = buildPhotoKey(config.prefix, uploadId, index + 1, file.name);
-    uploadMeta.photoKeys.push(key);
-    uploads.push({
-      key,
-      url: await createPresignedPutUrl(config.bucket, key, file.type),
-      name: file.name,
-      contentType: file.type,
+  const flatFiles = [];
+
+  for (let galleryIndex = 0; galleryIndex < validated.value.galleries.length; galleryIndex += 1) {
+    const gallery = validated.value.galleries[galleryIndex];
+    const photoKeys = [];
+    const galleryIndexOneBased = galleryIndex + 1;
+
+    for (let photoIndex = 0; photoIndex < gallery.files.length; photoIndex += 1) {
+      const file = gallery.files[photoIndex];
+      const key = buildGalleryPhotoKey(config.prefix, uploadId, galleryIndexOneBased, photoIndex + 1, file.name);
+      photoKeys.push(key);
+      flatFiles.push(file);
+      uploads.push({
+        key,
+        url: await createPresignedPutUrl(config.bucket, key, file.type),
+        name: file.name,
+        contentType: file.type,
+        galleryIndex: galleryIndexOneBased,
+        photoIndex: photoIndex + 1,
+      });
+    }
+
+    uploadMeta.galleries.push({
+      galleryTitle: gallery.galleryTitle,
+      gallerySlug: gallery.gallerySlug,
+      photoKeys,
     });
   }
 
@@ -164,6 +307,8 @@ async function handlePrepare(event, config) {
   return jsonResponse(200, {
     uploadId,
     uploads,
+    mode: 'new-post',
+    fileCount: flatFiles.length,
   }, event.headers?.origin, config.allowedOrigins);
 }
 
@@ -189,22 +334,31 @@ async function handleComplete(event, config) {
     return jsonResponse(403, { error: 'Nemáte oprávnění dokončit tento upload.' }, event.headers?.origin, config.allowedOrigins);
   }
 
-  for (const key of meta.photoKeys ?? []) {
-    if (!(await objectExists(config.bucket, key))) {
-      return jsonResponse(400, { error: 'Některé fotografie ještě nebyly nahrány. Zkuste to znovu.' }, event.headers?.origin, config.allowedOrigins);
+  const mode = meta.mode ?? (meta.postSlug ? 'edit-text' : 'new-post');
+  const photoKeys = collectPhotoKeysFromMeta(meta);
+
+  if (mode !== 'edit-text') {
+    for (const key of photoKeys) {
+      if (!(await objectExists(config.bucket, key))) {
+        return jsonResponse(400, { error: 'Některé fotografie ještě nebyly nahrány. Zkuste to znovu.' }, event.headers?.origin, config.allowedOrigins);
+      }
     }
   }
 
   meta.completedAt = new Date().toISOString();
   meta.status = 'ready';
+  meta.mode = mode;
   await putJson(config.bucket, metaKey, meta);
 
+  const eventType = mode === 'edit-text' ? 'process-edit' : 'process-upload';
+
   try {
-    await triggerUploadWorkflow({
+    await triggerProcessWorkflow({
       token: config.githubToken,
       repo: config.githubRepo,
       uploadId,
       author: auth.username,
+      eventType,
     });
   } catch (error) {
     console.error('GitHub workflow dispatch failed:', error);
@@ -215,10 +369,15 @@ async function handleComplete(event, config) {
     }, event.headers?.origin, config.allowedOrigins);
   }
 
+  const message = mode === 'edit-text'
+    ? 'Úprava textu byla odeslána ke schválení. Po schválení se změna objeví na webu.'
+    : 'Příspěvek byl odeslán ke schválení. Po schválení se objeví na webu.';
+
   return jsonResponse(200, {
     ok: true,
-    message: 'Příspěvek byl odeslán ke schválení. Po schválení se objeví na webu.',
+    message,
     uploadId,
+    mode,
   }, event.headers?.origin, config.allowedOrigins);
 }
 
