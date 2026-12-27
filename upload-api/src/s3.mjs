@@ -63,10 +63,20 @@ export function sanitizeFileName(name) {
     .slice(0, 80) || 'photo.jpg';
 }
 
-export function buildPhotoKey(prefix, uploadId, index, fileName) {
+function photoFileName(index, fileName) {
   const safeName = sanitizeFileName(fileName);
   const ext = safeName.includes('.') ? safeName.split('.').pop()?.toLowerCase() : 'jpg';
   const allowed = new Set(['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif']);
   const normalizedExt = allowed.has(ext ?? '') ? ext : 'jpg';
-  return `${uploadPrefix(prefix, uploadId)}/photos/${String(index).padStart(3, '0')}.${normalizedExt}`;
+  return `${String(index).padStart(3, '0')}.${normalizedExt}`;
+}
+
+/** @deprecated Legacy single-folder layout; use buildGalleryPhotoKey. */
+export function buildPhotoKey(prefix, uploadId, index, fileName) {
+  return `${uploadPrefix(prefix, uploadId)}/photos/${photoFileName(index, fileName)}`;
+}
+
+export function buildGalleryPhotoKey(prefix, uploadId, galleryIndex, photoIndex, fileName) {
+  const folder = `g${Number(galleryIndex)}`;
+  return `${uploadPrefix(prefix, uploadId)}/${folder}/${photoFileName(photoIndex, fileName)}`;
 }

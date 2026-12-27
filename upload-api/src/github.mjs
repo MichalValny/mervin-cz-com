@@ -7,7 +7,7 @@ function dispatchError(status, text, repo, method) {
   return new Error(`GitHub ${method} failed (${status}): ${text}`);
 }
 
-export async function triggerUploadWorkflow({ token, repo, uploadId, author }) {
+export async function triggerProcessWorkflow({ token, repo, uploadId, author, eventType }) {
   const [owner, name] = repo.split('/');
   const headers = {
     Authorization: `Bearer ${token}`,
@@ -20,7 +20,7 @@ export async function triggerUploadWorkflow({ token, repo, uploadId, author }) {
     method: 'POST',
     headers,
     body: JSON.stringify({
-      event_type: 'process-upload',
+      event_type: eventType,
       client_payload: {
         upload_id: uploadId,
         author,
@@ -32,4 +32,9 @@ export async function triggerUploadWorkflow({ token, repo, uploadId, author }) {
     const text = await response.text();
     throw dispatchError(response.status, text, repo, 'repository_dispatch');
   }
+}
+
+/** @deprecated Use triggerProcessWorkflow with eventType process-upload */
+export async function triggerUploadWorkflow(params) {
+  return triggerProcessWorkflow({ ...params, eventType: 'process-upload' });
 }
