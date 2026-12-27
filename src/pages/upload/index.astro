@@ -95,7 +95,7 @@ const maxFiles = 200;
             </label>
             <label class="upload-field">
               <span>Text článku</span>
-              <textarea name="editText" id="upload-edit-text" rows="14" placeholder="Napište text po odstavcích. Prázdný řádek = nový odstavec."></textarea>
+              <textarea name="editText" id="upload-edit-text" rows="14" required placeholder="Napište text po odstavcích. Prázdný řádek = nový odstavec."></textarea>
             </label>
           </div>
 
@@ -247,8 +247,10 @@ const maxFiles = 200;
         titleInput.type = 'text';
         titleInput.maxLength = 160;
         titleInput.placeholder = 'Zobrazí se nad fotkami';
+        titleInput.dataset.galleryTitle = 'true';
         titleInput.value = block.galleryTitle;
-        titleInput.required = true;
+        titleInput.required = editorMode === 'new-post';
+        titleInput.disabled = editorMode !== 'new-post';
         titleInput.addEventListener('input', () => {
           block.galleryTitle = titleInput.value;
         });
@@ -276,6 +278,7 @@ const maxFiles = 200;
         fileInput.accept = 'image/*';
         fileInput.multiple = true;
         fileInput.hidden = true;
+        fileInput.disabled = editorMode !== 'new-post';
         const hint = document.createElement('p');
         hint.className = 'upload-dropzone-hint';
         hint.textContent = 'Podporované formáty: JPG, PNG, WEBP, HEIC.';
@@ -341,6 +344,41 @@ const maxFiles = 200;
       renderGalleryBlocks();
     }
 
+    /**
+     * Disabled controls are skipped by HTML5 validation and omitted from FormData.
+     * @param {HTMLElement | null} section
+     * @param {{ active: boolean, requiredNames?: string[] }} options
+     */
+    function syncSectionFormControls(section, { active, requiredNames = [] }) {
+      if (!section) return;
+      const requiredSet = new Set(requiredNames);
+      section.querySelectorAll('input, select, textarea, button').forEach((el) => {
+        if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement || el instanceof HTMLButtonElement)) {
+          return;
+        }
+        if (el instanceof HTMLButtonElement && el.type !== 'button') {
+          return;
+        }
+        el.disabled = !active;
+        if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement) {
+          const name = el.getAttribute('name') ?? '';
+          el.required = active && requiredSet.has(name);
+        }
+      });
+    }
+
+    function syncGalleryBlockFields(active) {
+      if (!galleryListEl) return;
+      galleryListEl.querySelectorAll('input[data-gallery-title]').forEach((el) => {
+        if (!(el instanceof HTMLInputElement)) return;
+        el.disabled = !active;
+        el.required = active;
+      });
+      galleryListEl.querySelectorAll('.upload-gallery-block input[type="file"]').forEach((el) => {
+        if (el instanceof HTMLInputElement) el.disabled = !active;
+      });
+    }
+
     function setEditorMode(mode) {
       editorMode = mode;
       const isNew = mode === 'new-post';
@@ -351,16 +389,15 @@ const maxFiles = 200;
       if (newPostSection) newPostSection.hidden = !isNew;
       if (editTextSection) editTextSection.hidden = isNew;
 
-      const titleInput = submitForm?.querySelector('input[name="title"]');
-      const categorySelect = submitForm?.querySelector('select[name="categorySlug"]');
-      const dateInput = submitForm?.querySelector('input[name="date"]');
-      const textInput = submitForm?.querySelector('textarea[name="text"]');
-      if (titleInput instanceof HTMLInputElement) titleInput.required = isNew;
-      if (categorySelect instanceof HTMLSelectElement) categorySelect.required = isNew;
-      if (dateInput instanceof HTMLInputElement) dateInput.required = isNew;
-      if (textInput instanceof HTMLTextAreaElement) textInput.required = isNew;
-      if (editPostSelect instanceof HTMLSelectElement) editPostSelect.required = !isNew;
-      if (editTextArea instanceof HTMLTextAreaElement) editTextArea.required = !isNew;
+      syncSectionFormControls(newPostSection, {
+        active: isNew,
+        requiredNames: ['title', 'categorySlug', 'date', 'text'],
+      });
+      syncSectionFormControls(editTextSection, {
+        active: !isNew,
+        requiredNames: ['editPostSlug', 'editText'],
+      });
+      syncGalleryBlockFields(isNew);
     }
 
     async function loadPostsList() {
