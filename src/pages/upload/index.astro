@@ -248,7 +248,7 @@ const maxFiles = 200;
         titleInput.maxLength = 160;
         titleInput.placeholder = 'Zobrazí se nad fotkami';
         titleInput.value = block.galleryTitle;
-        titleInput.required = true;
+        titleInput.required = editorMode === 'new-post';
         titleInput.addEventListener('input', () => {
           block.galleryTitle = titleInput.value;
         });
@@ -361,6 +361,8 @@ const maxFiles = 200;
       if (textInput instanceof HTMLTextAreaElement) textInput.required = isNew;
       if (editPostSelect instanceof HTMLSelectElement) editPostSelect.required = !isNew;
       if (editTextArea instanceof HTMLTextAreaElement) editTextArea.required = !isNew;
+
+      if (galleryListEl) renderGalleryBlocks();
     }
 
     async function loadPostsList() {
