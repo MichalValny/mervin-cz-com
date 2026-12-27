@@ -47,6 +47,8 @@ Po změně tokenu znovu spusťte **Bootstrap AWS** — Lambda si načte novou ho
 | `UPLOAD_S3_PREFIX` | `uploads-staging` (volitelné) |
 | `S3_BUCKET` | `web-mervin-cz-com` |
 
+**Limit fotografií:** výchozí maximum je **200** fotek na jeden upload. V Lambda lze přepsat proměnnou prostředí `UPLOAD_MAX_FILES` (po změně znovu nasaďte upload API).
+
 Správnou API URL z AWS zjistíte:
 
 ```bash

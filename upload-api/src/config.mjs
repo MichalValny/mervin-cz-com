@@ -1,4 +1,4 @@
-const DEFAULT_MAX_FILES = 100;
+const DEFAULT_MAX_FILES = 200;
 const DEFAULT_MAX_FILE_BYTES = 15 * 1024 * 1024;
 
 export function getConfig() {
