@@ -30,6 +30,21 @@ def paragraphs_to_html(text: str) -> str:
     return "\n\n".join(f"<p>{block.replace(chr(10), '<br>')}</p>" for block in blocks)
 
 
+def strip_html(html: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+
+def make_excerpt(text: str, max_len: int = 160) -> str:
+    plain = re.sub(r"\s+", " ", text).strip()
+    if len(plain) <= max_len:
+        return plain
+    return f"{plain[:max_len].rstrip()}…"
+
+
+def make_excerpt_from_html(html: str, max_len: int = 160) -> str:
+    return make_excerpt(strip_html(html), max_len)
+
+
 def normalize_prefix(prefix: str) -> str:
     return prefix.strip().strip("/")
 
