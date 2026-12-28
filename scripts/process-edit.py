@@ -15,6 +15,7 @@ from upload_common import (  # noqa: E402
     CONTENT_DIR,
     POSTS_PATH,
     fetch_meta,
+    make_excerpt,
     paragraphs_to_html,
 )
 
@@ -45,6 +46,9 @@ def process_edit(meta: dict) -> dict:
         raise SystemExit(f"Post content file missing: {content_path}")
 
     content_path.write_text(paragraphs_to_html(text) + "\n", encoding="utf-8")
+
+    post["excerpt"] = make_excerpt(text)
+    POSTS_PATH.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     title = str(meta.get("title") or "").strip() or decode_post_title(post.get("title", post_slug))
     return {

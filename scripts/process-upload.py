@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -25,6 +24,7 @@ from upload_common import (  # noqa: E402
     POSTS_PATH,
     PUBLIC_GALLERIES,
     download_staging_from_s3,
+    make_excerpt,
     normalize_galleries_meta,
     paragraphs_to_html,
     slugify,
@@ -34,13 +34,6 @@ from upload_common import (  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CATEGORIES_PATH = ROOT / "src" / "data" / "categories.json"
-
-
-def make_excerpt(text: str, max_len: int = 160) -> str:
-    plain = re.sub(r"\s+", " ", text).strip()
-    if len(plain) <= max_len:
-        return plain
-    return f"{plain[:max_len].rstrip()}…"
 
 
 def make_thumb(src: Path, dest: Path, size: int = 320) -> None:
