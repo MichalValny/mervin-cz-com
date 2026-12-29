@@ -1,707 +1,1488 @@
 [
   {
+    "slug": "motorky-2026",
+    "title": "Motorky 2026",
+    "date": "2026-07-16",
+    "localGalleries": [
+      {
+        "slug": "motorky-2026",
+        "title": "Motorky 2026"
+      }
+    ]
+  },
+  {
     "slug": "st-moritz-svycarsko-2026",
     "title": "St. Moritz, Švýcarsko 2026",
-    "date": "2026-06-15"
+    "date": "2026-06-15",
+    "localGalleries": [
+      {
+        "slug": "st-moritz-svycarsko-2026",
+        "title": "St. Moritz Svycarsko 2026 · Jun 7 – 15"
+      }
+    ]
   },
   {
     "slug": "zurych-2025-vanoce",
     "title": "Zurych 2025 – Vánoce",
-    "date": "2025-12-25"
+    "date": "2025-12-25",
+    "localGalleries": [
+      {
+        "slug": "zurych-2025-vanoce",
+        "title": "Zurych 2025 - Vánoce · Wednesday, Dec 10, 2025"
+      }
+    ]
   },
   {
     "slug": "zabijacka-mervin-2025",
     "title": "Zabíjačka Mervin – 2025",
-    "date": "2025-11-29"
+    "date": "2025-11-29",
+    "localGalleries": [
+      {
+        "slug": "zabijacka-mervin-2025",
+        "title": "Zabíjačka Mervin - 2025 · Saturday, Nov 29, 2025"
+      }
+    ]
   },
   {
     "slug": "skycov",
     "title": "Skýcov",
-    "date": "2025-08-07"
+    "date": "2025-08-07",
+    "localGalleries": [
+      {
+        "slug": "skycov",
+        "title": "Skýcov 2025 · Sep 5 – 7, 2025"
+      }
+    ]
   },
   {
     "slug": "bibione-2025",
     "title": "Bibione 2025",
-    "date": "2025-07-27"
+    "date": "2025-07-27",
+    "localGalleries": [
+      {
+        "slug": "bibione-2025",
+        "title": "Bibione 2025 - Mervin · Jul 20 – Aug 11, 2025"
+      },
+      {
+        "slug": "bibione-2025-2",
+        "title": "Bibione 2025 - Hořák · Jul 21 – 27, 2025"
+      }
+    ]
   },
   {
     "slug": "jeseniky-2025",
     "title": "Jeseníky 2025",
-    "date": "2025-06-15"
+    "date": "2025-06-15",
+    "localGalleries": [
+      {
+        "slug": "jeseniky-2025",
+        "title": "Jeseníky 2025 · Jun 13 – 15, 2025"
+      },
+      {
+        "slug": "jeseniky-2025-2",
+        "title": "Jeseniky 2025 - Hořák · Jun 13 – 15, 2025"
+      }
+    ]
   },
   {
     "slug": "zabijacka-mervin-2025-unor",
     "title": "Zabíjačka Mervin 2025 – únor",
-    "date": "2025-02-15"
+    "date": "2025-02-15",
+    "localGalleries": [
+      {
+        "slug": "zabijacka-mervin-2025-unor",
+        "title": "Zabijacka 2025 - unor · Saturday, Feb 15, 2025"
+      }
+    ]
   },
   {
     "slug": "mervin-50",
     "title": "Mervin 50",
-    "date": "2024-12-21"
+    "date": "2024-12-21",
+    "localGalleries": [
+      {
+        "slug": "mervin-50",
+        "title": "Mervin 50 · Nov 16 – 17, 2024"
+      }
+    ]
   },
   {
     "slug": "lamik-chorvatsko-2024",
     "title": "Lamík Chorvatsko 2024",
-    "date": "2024-12-21"
+    "date": "2024-12-21",
+    "localGalleries": [
+      {
+        "slug": "lamik-chorvatsko-2024",
+        "title": "Lamik Chorvatsko 2024 · Saturday, Dec 21, 2024"
+      }
+    ]
   },
   {
     "slug": "havarie-letadla-v-ujezdu-1962",
     "title": "Havárie letadla v Újezdu 1962",
-    "date": "2024-10-09"
+    "date": "2024-10-09",
+    "localGalleries": [
+      {
+        "slug": "havarie-letadla-v-ujezdu-1962",
+        "title": "Havarie letadla Újezd 1962 · Wednesday, Oct 9, 2024"
+      }
+    ]
   },
   {
     "slug": "sklizen-2024",
     "title": "Sklizeň 2024",
-    "date": "2024-09-30"
+    "date": "2024-09-30",
+    "localGalleries": [
+      {
+        "slug": "sklizen-2024",
+        "title": "Sklizeň 2024 · Sep 6 – Dec 21, 2024"
+      }
+    ]
   },
   {
     "slug": "zlaty-vlak-2024",
     "title": "Motorky Zlatý vlak 2024",
-    "date": "2024-09-01"
+    "date": "2024-09-01",
+    "localGalleries": [
+      {
+        "slug": "zlaty-vlak-2024",
+        "title": "Zlatý vlak 2024 · Aug 30 – Sep 1, 2024"
+      }
+    ]
   },
   {
     "slug": "dukla-2024-po-20-ti-letech",
     "title": "Motorky Dukla 2024 – po 20-ti letech",
-    "date": "2024-08-04"
+    "date": "2024-08-04",
+    "localGalleries": [
+      {
+        "slug": "dukla-2024-po-20-ti-letech",
+        "title": "Dukla 2024 · Aug 1 – 4, 2024"
+      },
+      {
+        "slug": "dukla-2024-po-20-ti-letech-2",
+        "title": "Dukla 2025 - Ondra · Jul 30 – Aug 4, 2024"
+      }
+    ]
   },
   {
     "slug": "do-brezi-na-hranice",
     "title": "Do Březí na hranice",
-    "date": "2024-07-27"
+    "date": "2024-07-27",
+    "localGalleries": [
+      {
+        "slug": "do-brezi-na-hranice",
+        "title": "Březí na kole 07/24 · Saturday, Jul 27, 2024"
+      }
+    ]
   },
   {
     "slug": "okolo-musova",
     "title": "Okolo Mušova na kole",
-    "date": "2024-06-29"
+    "date": "2024-06-29",
+    "localGalleries": [
+      {
+        "slug": "okolo-musova",
+        "title": "Okolo Mušova · Saturday, Jun 29, 2024"
+      }
+    ]
   },
   {
     "slug": "dobrosov-2024",
     "title": "Dobrošov 2024",
-    "date": "2024-06-09"
+    "date": "2024-06-09",
+    "localGalleries": [
+      {
+        "slug": "dobrosov-2024",
+        "title": "Dobrosov 2024 · Jun 7 – 9, 2024"
+      }
+    ]
   },
   {
     "slug": "motorky-2023-junior-mala-fatra",
     "title": "Motorky 2023 Junior II. kolo – Malá Fatra",
-    "date": "2023-10-15"
+    "date": "2023-10-15",
+    "localGalleries": [
+      {
+        "slug": "motorky-2023-junior-mala-fatra",
+        "title": "Motorky 2023 Junior II - Malá Fatra · Sep 8 – 10, 2023"
+      }
+    ]
   },
   {
     "slug": "motorky-2023-junior-maninska-tiesnava",
     "title": "Motorky 2023 Junior – Manínská Tiesňava",
-    "date": "2023-08-27"
+    "date": "2023-08-27",
+    "localGalleries": [
+      {
+        "slug": "motorky-2023-junior-maninska-tiesnava",
+        "title": "Motorky 2023 Junior - Maninska Tiesnava · Aug 26 – 27, 2023"
+      }
+    ]
   },
   {
     "slug": "motorky-2023-krusne-hory",
     "title": "Motorky 2023 – Krušné hory",
-    "date": "2023-08-06"
+    "date": "2023-08-06",
+    "localGalleries": [
+      {
+        "slug": "motorky-2023-krusne-hory",
+        "title": "Motorky 2023 · Jul 12 – Aug 6, 2023"
+      },
+      {
+        "slug": "motorky-2023-krusne-hory-2",
+        "title": "Motorky 2023 - Horak · Jul 12 – 15, 2023"
+      }
+    ]
   },
   {
     "slug": "motorky-2022-junior-bile-karpaty",
     "title": "Motorky 2022 Junior – Bílé Karpaty",
-    "date": "2022-10-15"
+    "date": "2022-10-15",
+    "localGalleries": [
+      {
+        "slug": "motorky-2022-junior-bile-karpaty",
+        "title": "Motorky 2022 Junior - Bílé Karpaty · Aug 26 – 27, 2022"
+      }
+    ]
   },
   {
     "slug": "motorky-2022",
     "title": "Motorky 2022",
-    "date": "2022-08-16"
+    "date": "2022-08-16",
+    "localGalleries": [
+      {
+        "slug": "motorky-2022",
+        "title": "Motorky 2022 · Jul 13, 2022 – May 10, 2023"
+      }
+    ]
   },
   {
     "slug": "motorky-2022-ceska-kanada-junior",
     "title": "Motorky Junior 2022 – Česká Kanada",
-    "date": "2022-08-05"
+    "date": "2022-08-05",
+    "localGalleries": [
+      {
+        "slug": "motorky-2022-ceska-kanada-junior",
+        "title": "Česká Kanada 2022 - junior · Aug 5 – 6, 2022"
+      }
+    ]
   },
   {
     "slug": "motorky-junior",
     "title": "Motorky Junior 2021",
-    "date": "2021-07-24"
+    "date": "2021-07-24",
+    "localGalleries": []
   },
   {
     "slug": "motorky-2021",
     "title": "Motorky 2021 – Amerika",
-    "date": "2021-07-18"
+    "date": "2021-07-18",
+    "localGalleries": [
+      {
+        "slug": "motorky-2021",
+        "title": "Motorky 2021 - Amerika · Jul 15 – 18, 2021"
+      }
+    ]
   },
   {
     "slug": "motorky-2020-kacov",
     "title": "Motorky 2020 – Sázava, Kácov",
-    "date": "2020-07-23"
+    "date": "2020-07-23",
+    "localGalleries": [
+      {
+        "slug": "motorky-2020-kacov",
+        "title": "Motorky 2020 Kácov · Jul 23, 2020 – Oct 15, 2023"
+      }
+    ]
   },
   {
     "slug": "jizni-morava-na-kole-pouzdrany",
     "title": "Jižní Morava na kole – Pouzdřany",
-    "date": "2020-05-09"
+    "date": "2020-05-09",
+    "localGalleries": []
   },
   {
     "slug": "london-nov-2019",
     "title": "London – Nov 2019",
-    "date": "2019-12-14"
+    "date": "2019-12-14",
+    "localGalleries": [
+      {
+        "slug": "london-nov-2019",
+        "title": "London - Nov 2019 · Nov 27 – 28, 2019"
+      }
+    ]
   },
   {
     "slug": "putovani-za-vinem-2019",
     "title": "Putování za vínem 2019",
-    "date": "2019-10-28"
+    "date": "2019-10-28",
+    "localGalleries": [
+      {
+        "slug": "putovani-za-vinem-2019",
+        "title": "Putování za vínem - říjen 2019 · Saturday, Oct 26, 2019"
+      }
+    ]
   },
   {
     "slug": "motorky-2019-2-vyjezd",
     "title": "Motorky 2019 – 2. výjezd",
-    "date": "2019-09-28"
+    "date": "2019-09-28",
+    "localGalleries": [
+      {
+        "slug": "motorky-2019-2-vyjezd",
+        "title": "Motorky 2019 - 2. výjezd · Aug 16 – 18, 2019"
+      }
+    ]
   },
   {
     "slug": "motorky-2019-1-vyjezd",
     "title": "Motorky 2019 – 1. výjezd",
-    "date": "2019-06-23"
+    "date": "2019-06-23",
+    "localGalleries": [
+      {
+        "slug": "motorky-2019-1-vyjezd",
+        "title": "Motorky 2019 - 1. výjezd · Jul 19 – 20, 2019"
+      }
+    ]
   },
   {
     "slug": "londyn-2019",
     "title": "Londýn 2019",
-    "date": "2019-02-28"
+    "date": "2019-02-28",
+    "localGalleries": [
+      {
+        "slug": "londyn-2019",
+        "title": "Londýn 2019 · Feb 6 – 7, 2019"
+      }
+    ]
   },
   {
     "slug": "zimni-mervin-2019",
     "title": "Zimní Mervin 2019",
-    "date": "2019-01-20"
+    "date": "2019-01-20",
+    "localGalleries": []
   },
   {
     "slug": "motorky-2018",
     "title": "Motorky 2018",
-    "date": "2018-10-15"
+    "date": "2018-10-15",
+    "localGalleries": []
   },
   {
     "slug": "zimni-mervin-2018",
     "title": "Zímní Mervin 2018",
-    "date": "2018-02-25"
+    "date": "2018-02-25",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-2018",
+        "title": "ZM: Jizerky 2018 · Feb 22 – 25, 2018"
+      }
+    ]
   },
   {
     "slug": "ces-2017-las-vegas",
     "title": "CES 2017 Las Vegas",
-    "date": "2017-11-24"
+    "date": "2017-11-24",
+    "localGalleries": []
   },
   {
     "slug": "testovaci-lety-v-brne",
     "title": "Testovací lety v Brně",
-    "date": "2017-10-13"
+    "date": "2017-10-13",
+    "localGalleries": []
   },
   {
     "slug": "phoenix-minneapolis",
     "title": "Phoenix & Minneapolis",
-    "date": "2016-09-28"
+    "date": "2016-09-28",
+    "localGalleries": []
   },
   {
     "slug": "zimni-mervin-2016",
     "title": "Zimní Mervin 2016",
-    "date": "2016-01-31"
+    "date": "2016-01-31",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-2016",
+        "title": "ZM: Krkonoše 2016 · Jan 28 – 31, 2016"
+      }
+    ]
   },
   {
     "slug": "motorky-2015-2",
     "title": "Motorky 2015, B-team",
-    "date": "2015-10-15"
+    "date": "2015-10-15",
+    "localGalleries": []
   },
   {
     "slug": "seattle-phoenix-utah",
     "title": "Seattle, Phoenix & Utah",
-    "date": "2015-09-28"
+    "date": "2015-09-28",
+    "localGalleries": []
   },
   {
     "slug": "motorky-2015",
     "title": "Motorky 2015, A-team",
-    "date": "2015-09-28"
+    "date": "2015-09-28",
+    "localGalleries": []
   },
   {
     "slug": "phoenix-seattle-2015",
     "title": "Phoenix, Seattle 2015",
-    "date": "2015-09-25"
+    "date": "2015-09-25",
+    "localGalleries": []
   },
   {
     "slug": "zimni-mervin-2015",
     "title": "Zimní Mervin 2015",
-    "date": "2015-08-08"
+    "date": "2015-08-08",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-2015",
+        "title": "ZM: Vysočina 2015 · Feb 6 – 8, 2015"
+      }
+    ]
   },
   {
     "slug": "phoenix-cervenec-2014",
     "title": "Phoenix – červenec 2014",
-    "date": "2014-11-16"
+    "date": "2014-11-16",
+    "localGalleries": []
   },
   {
     "slug": "motorky-2014",
     "title": "Motorky 2014",
-    "date": "2014-10-15"
+    "date": "2014-10-15",
+    "localGalleries": [
+      {
+        "slug": "motorky-2014",
+        "title": "Motorky: Osvětim, Vysoké Tatry 2014 - Marťas Kozák · Aug 6 – 10, 2014"
+      }
+    ]
   },
   {
     "slug": "zimni-mervin-2014",
     "title": "Zimní Mervin 2014",
-    "date": "2014-02-16"
+    "date": "2014-02-16",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-2014",
+        "title": "Zimní Mervin 2014 · Feb 13 – 16, 2014"
+      }
+    ]
   },
   {
     "slug": "motorky-2013",
     "title": "Motorky 2013",
-    "date": "2013-10-15"
+    "date": "2013-10-15",
+    "localGalleries": [
+      {
+        "slug": "motorky-2013",
+        "title": "Motorky: Severní Morava 2013 · Aug 8, 2013 – Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "zimni-mervin-2013",
     "title": "Zimní Mervin 2013",
-    "date": "2013-02-24"
+    "date": "2013-02-24",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-2013",
+        "title": "ZM: Šumava 2013 · Feb 21 – 24, 2013"
+      }
+    ]
   },
   {
     "slug": "grand-canyon-las-vegas-hoover-dam",
     "title": "Grand Canyon, Las Vegas, Hoover Dam",
-    "date": "2013-02-23"
+    "date": "2013-02-23",
+    "localGalleries": []
   },
   {
     "slug": "zimni-mervin-2012",
     "title": "Zimní Mervin 2012",
-    "date": "2012-09-28"
+    "date": "2012-09-28",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-2012",
+        "title": "Zimní Mervin 2012 · Feb 25 – 28, 2012"
+      }
+    ]
   },
   {
     "slug": "motorky-2012",
     "title": "Motorky 2012",
-    "date": "2012-09-28"
+    "date": "2012-09-28",
+    "localGalleries": [
+      {
+        "slug": "motorky-2012",
+        "title": "Motorky 2012 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "tundra-cervenec-2011",
     "title": "Tundra červenec 2011",
-    "date": "2011-10-04"
+    "date": "2011-10-04",
+    "localGalleries": [
+      {
+        "slug": "tundra-cervenec-2011",
+        "title": "Tundra červenec 2011 · Jul 1 – 3, 2011"
+      }
+    ]
   },
   {
     "slug": "zimni-mervin-20111",
     "title": "Zimní Mervin 2011",
-    "date": "2011-09-28"
+    "date": "2011-09-28",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-20111",
+        "title": "Zimní Mervin 2011 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "podzimni-mervin-2011-rokytna",
     "title": "Podzimní Mervin 2011 – Rokytná",
-    "date": "2011-09-28"
+    "date": "2011-09-28",
+    "localGalleries": []
   },
   {
     "slug": "motorky-2011-jeseniky-orlicke-hory",
     "title": "Motorky 2011 – Jeseníky, Orlické hory",
-    "date": "2011-09-27"
+    "date": "2011-09-27",
+    "localGalleries": [
+      {
+        "slug": "motorky-2011-jeseniky-orlicke-hory",
+        "title": "Motorky 2011 · Oct 21, 2008 – Aug 28, 2011"
+      }
+    ]
   },
   {
     "slug": "zimni-mervin-2010",
     "title": "Zimní Mervin 2010",
-    "date": "2010-09-28"
+    "date": "2010-09-28",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-2010",
+        "title": "Zimní Mervin 2010 · Mar 4 – 8, 2010"
+      }
+    ]
   },
   {
     "slug": "podzimni-mervin-2010-vysocina",
     "title": "Podzimní Mervin 2010 – Vysočina",
-    "date": "2010-09-28"
+    "date": "2010-09-28",
+    "localGalleries": []
   },
   {
     "slug": "kola-jeseniky-2010",
     "title": "Kola Jeseníky 2010",
-    "date": "2010-09-28"
+    "date": "2010-09-28",
+    "localGalleries": [
+      {
+        "slug": "kola-jeseniky-2010",
+        "title": "Ago team Jeseníky 2010 · Sunday, Sep 29, 2019"
+      }
+    ]
   },
   {
     "slug": "motorky-2010",
     "title": "Motorky 2010",
-    "date": "2010-09-27"
+    "date": "2010-09-27",
+    "localGalleries": [
+      {
+        "slug": "motorky-2010",
+        "title": "Motorky 2010 · Aug 11 – 14, 2010"
+      }
+    ]
   },
   {
     "slug": "vc-f1-italie-monza-2009",
     "title": "VC F1 – Itálie Monza 2009",
-    "date": "2009-11-06"
+    "date": "2009-11-06",
+    "localGalleries": [
+      {
+        "slug": "vc-f1-italie-monza-2009",
+        "title": "VC F1 Italie Monza · Sep 10 – 13, 2009"
+      }
+    ]
   },
   {
     "slug": "sele-pod-hadkem-2009",
     "title": "Sele pod Hádkem 2009",
-    "date": "2009-10-30"
+    "date": "2009-10-30",
+    "localGalleries": [
+      {
+        "slug": "sele-pod-hadkem-2009",
+        "title": "Sele pod Hadkem 2009 · Jun 26 – 28, 2009"
+      }
+    ]
   },
   {
     "slug": "zimni-mervin-2009",
     "title": "Zimní Mervin 2009",
-    "date": "2009-09-28"
+    "date": "2009-09-28",
+    "localGalleries": []
   },
   {
     "slug": "podzimni-vyslap-do-chribu",
     "title": "Podzimní výšlap do Chřibů 2009",
-    "date": "2009-09-28"
+    "date": "2009-09-28",
+    "localGalleries": [
+      {
+        "slug": "podzimni-vyslap-do-chribu",
+        "title": "Podzimní Mervin Chřiby 2009 · Nov 13 – 15, 2009"
+      }
+    ]
   },
   {
     "slug": "motorky-2009",
     "title": "Motorky 2009",
-    "date": "2009-09-27"
+    "date": "2009-09-27",
+    "localGalleries": [
+      {
+        "slug": "motorky-2009",
+        "title": "Motorky 2009 · Aug 19 – 23, 2009"
+      }
+    ]
   },
   {
     "slug": "dave-svica-2009",
     "title": "Dave Svíca 2009",
-    "date": "2009-09-27"
+    "date": "2009-09-27",
+    "localGalleries": [
+      {
+        "slug": "dave-svica-2009",
+        "title": "Dave Svíca 2009 · Saturday, Jun 27, 2009"
+      }
+    ]
   },
   {
     "slug": "ck-gretzky-tour-chorvatsko-2009",
     "title": "CK Gretzky Tour – Chorvatsko 2009",
-    "date": "2009-09-26"
+    "date": "2009-09-26",
+    "localGalleries": []
   },
   {
     "slug": "sele-pod-hadkem-2008-2",
     "title": "Sele pod Hádkem 2008",
-    "date": "2008-11-22"
+    "date": "2008-11-22",
+    "localGalleries": []
   },
   {
     "slug": "sele-pod-hadkem-2008",
     "title": "Sele pod Hádkem 2008",
-    "date": "2008-10-20"
+    "date": "2008-10-20",
+    "localGalleries": []
   },
   {
     "slug": "sklipek-2008",
     "title": "Sklípek 2008",
-    "date": "2008-10-18"
+    "date": "2008-10-18",
+    "localGalleries": [
+      {
+        "slug": "sklipek-2008",
+        "title": "Sklípek 2008 · Nov 22 – 23, 2008"
+      }
+    ]
   },
   {
     "slug": "francie-na-motorce-2008",
     "title": "Francie na motorce 2008",
-    "date": "2008-10-13"
+    "date": "2008-10-13",
+    "localGalleries": [
+      {
+        "slug": "francie-na-motorce-2008",
+        "title": "Francie na motorce 2008 · May 31 – Jun 1, 2008"
+      }
+    ]
   },
   {
     "slug": "makedonie-2008",
     "title": "Makedonie 2008",
-    "date": "2008-10-04"
+    "date": "2008-10-04",
+    "localGalleries": [
+      {
+        "slug": "makedonie-2008",
+        "title": "Makedonie 2008 · Thursday, Sep 29, 2022"
+      }
+    ]
   },
   {
     "slug": "jarni-voda-2008",
     "title": "Jarní voda 2008",
-    "date": "2008-10-04"
+    "date": "2008-10-04",
+    "localGalleries": [
+      {
+        "slug": "jarni-voda-2008",
+        "title": "Jarni voda 2008 · May 1 – 4, 2008"
+      }
+    ]
   },
   {
     "slug": "zimni-mervin-2008-vii-rocnik",
     "title": "Zimní Mervin 2008 (VII. ročník)",
-    "date": "2008-09-28"
+    "date": "2008-09-28",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-2008-vii-rocnik",
+        "title": "Zimní Mervin 2008 · Feb 21 – 24, 2008"
+      }
+    ]
   },
   {
     "slug": "podzimni-vyslap-s-horakem",
     "title": "Podzimní výšlap s Hořákem 2008",
-    "date": "2008-09-28"
+    "date": "2008-09-28",
+    "localGalleries": [
+      {
+        "slug": "podzimni-vyslap-s-horakem",
+        "title": "Podzimni Mervin 2008 - Vysocina · Oct 24 – 26, 2008"
+      }
+    ]
   },
   {
     "slug": "rhodos-2008",
     "title": "Rhodos 2008",
-    "date": "2008-09-27"
+    "date": "2008-09-27",
+    "localGalleries": [
+      {
+        "slug": "rhodos-2008",
+        "title": "Rhodos 2008 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "motorky-2008",
     "title": "Motorky 2008",
-    "date": "2008-09-27"
+    "date": "2008-09-27",
+    "localGalleries": [
+      {
+        "slug": "motorky-2008",
+        "title": "Motorky 2008 · Aug 22 – 24, 2008"
+      }
+    ]
   },
   {
     "slug": "dovolena-francie-2008",
     "title": "Dovolená Francie 2008",
-    "date": "2008-09-27"
+    "date": "2008-09-27",
+    "localGalleries": [
+      {
+        "slug": "dovolena-francie-2008",
+        "title": "Macek Francie 2008 · May 31 – Jun 11, 2008"
+      }
+    ]
   },
   {
     "slug": "macek-narozky-35",
     "title": "Macek narozky 35",
-    "date": "2008-04-05"
+    "date": "2008-04-05",
+    "localGalleries": [
+      {
+        "slug": "macek-narozky-35",
+        "title": "Macek narozky 35 · Apr 5 – 6, 2008"
+      }
+    ]
   },
   {
     "slug": "albanie-2007-v-zemi-skipetaru-cast-5",
     "title": "Albánie 2007 „v zemi škipetarů“ část 5.",
-    "date": "2007-12-23"
+    "date": "2007-12-23",
+    "localGalleries": [
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-5",
+        "title": "Albánie 2007 - Kuře · Sep 4 – 19, 2007"
+      },
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-5-2",
+        "title": "Albánie 2007 - Macek · Sep 1 – 19, 2007"
+      }
+    ]
   },
   {
     "slug": "albanie-2007-v-zemi-skipetaru-cast-4",
     "title": "Albánie 2007 „v zemi škipetarů“ část 4.",
-    "date": "2007-12-22"
+    "date": "2007-12-22",
+    "localGalleries": [
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-4",
+        "title": "Albánie 2007 - Kuře · Sep 4 – 19, 2007"
+      },
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-4-2",
+        "title": "Albánie 2007 - Macek · Sep 1 – 19, 2007"
+      }
+    ]
   },
   {
     "slug": "albanie-2007-v-zemi-skipetaru-cast-3",
     "title": "Albánie 2007 „v zemi škipetarů“ část 3.",
-    "date": "2007-12-21"
+    "date": "2007-12-21",
+    "localGalleries": [
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-3",
+        "title": "Albánie 2007 - Kuře · Sep 4 – 19, 2007"
+      },
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-3-2",
+        "title": "Albánie 2007 - Macek · Sep 1 – 19, 2007"
+      }
+    ]
   },
   {
     "slug": "albanie-2007-v-zemi-skipetaru-cast-1",
     "title": "Albánie 2007 „v zemi škipetarů“ část 1.",
-    "date": "2007-12-19"
+    "date": "2007-12-19",
+    "localGalleries": [
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-1",
+        "title": "Albánie 2007 - Kuře · Sep 4 – 19, 2007"
+      },
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-1-2",
+        "title": "Albánie 2007 - Macek · Sep 1 – 19, 2007"
+      }
+    ]
   },
   {
     "slug": "albanie-2007-v-zemi-skipetaru-cast-2",
     "title": "Albánie 2007 „v zemi škipetarů“ část 2.",
-    "date": "2007-12-16"
+    "date": "2007-12-16",
+    "localGalleries": [
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-2",
+        "title": "Albánie 2007 - Kuře · Sep 4 – 19, 2007"
+      },
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-2-2",
+        "title": "Albánie 2007 - Macek · Sep 1 – 19, 2007"
+      }
+    ]
   },
   {
     "slug": "albanie-2007-v-zemi-skipetaru",
     "title": "Albánie 2007 – „v zemi škipetarů“",
-    "date": "2007-12-13"
+    "date": "2007-12-13",
+    "localGalleries": []
   },
   {
     "slug": "sklipek-2007",
     "title": "Sklípek 2007",
-    "date": "2007-11-12"
+    "date": "2007-11-12",
+    "localGalleries": [
+      {
+        "slug": "sklipek-2007",
+        "title": "Sklipek 2007 · Nov 17 – 18, 2007"
+      }
+    ]
   },
   {
     "slug": "kola-2007-sklepy",
     "title": "Kola 2007 – sklepy",
-    "date": "2007-11-10"
+    "date": "2007-11-10",
+    "localGalleries": [
+      {
+        "slug": "kola-2007-sklepy",
+        "title": "Kola 2007 - sklepy · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "zabijacka-2007",
     "title": "Zabíjačka 2007 – prosinec",
-    "date": "2007-11-02"
+    "date": "2007-11-02",
+    "localGalleries": [
+      {
+        "slug": "zabijacka-2007",
+        "title": "Zabíjačka 2007 - prosinec · Dec 8, 2007 – Nov 17, 2016"
+      }
+    ]
   },
   {
     "slug": "zabijacka-2007-2",
     "title": "Zabíjačka 2007",
-    "date": "2007-10-22"
+    "date": "2007-10-22",
+    "localGalleries": [
+      {
+        "slug": "zabijacka-2007-2",
+        "title": "Zabijacka 2007 · Feb 17 – 18, 2007"
+      }
+    ]
   },
   {
     "slug": "francie-2007-2",
     "title": "Francie 2007",
-    "date": "2007-10-13"
+    "date": "2007-10-13",
+    "localGalleries": [
+      {
+        "slug": "francie-2007-2",
+        "title": "Francie 2007 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "pod-pergolou-2007",
     "title": "Pod pergolou 2007",
-    "date": "2007-10-10"
+    "date": "2007-10-10",
+    "localGalleries": []
   },
   {
     "slug": "jarni-voda-2007",
     "title": "Jarní voda 2007",
-    "date": "2007-10-05"
+    "date": "2007-10-05",
+    "localGalleries": [
+      {
+        "slug": "jarni-voda-2007",
+        "title": "Jarní voda 2007 · May 4 – 8, 2007"
+      }
+    ]
   },
   {
     "slug": "podzimni-mervin-2007",
     "title": "Podzimní Mervin 2007",
-    "date": "2007-09-28"
+    "date": "2007-09-28",
+    "localGalleries": [
+      {
+        "slug": "podzimni-mervin-2007",
+        "title": "Podzimní Mervin 2007 · Oct 19 – 21, 2007"
+      }
+    ]
   },
   {
     "slug": "6-zimni-mervin-2007-krkonose",
     "title": "6. Zimní mervin 2007 (Krkonoše)",
-    "date": "2007-09-28"
+    "date": "2007-09-28",
+    "localGalleries": []
   },
   {
     "slug": "motorky-2007",
     "title": "Motorky 2007",
-    "date": "2007-09-27"
+    "date": "2007-09-27",
+    "localGalleries": [
+      {
+        "slug": "motorky-2007",
+        "title": "Motorky 2007 · Aug 18, 2007 – Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "albanie-2007-v-zemi-skipetaru-o-mem-pobytu-v-nemocnici",
     "title": "Albánie 2007 „v zemi škipetarů“ o mém pobytu v nemocnici",
-    "date": "2007-09-27"
+    "date": "2007-09-27",
+    "localGalleries": [
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-o-mem-pobytu-v-nemocnici",
+        "title": "Albánie 2007 - Kuře · Sep 4 – 19, 2007"
+      },
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-o-mem-pobytu-v-nemocnici-2",
+        "title": "Albánie 2007 - Macek · Sep 1 – 19, 2007"
+      }
+    ]
   },
   {
     "slug": "albanie-2007-v-zemi-skipetaru-cast-4-2",
     "title": "Albánie 2007 „v zemi škipetarů“ část 4.",
-    "date": "2007-09-25"
+    "date": "2007-09-25",
+    "localGalleries": [
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-4-2",
+        "title": "Albánie 2007 - Kuře · Sep 4 – 19, 2007"
+      },
+      {
+        "slug": "albanie-2007-v-zemi-skipetaru-cast-4-2-2",
+        "title": "Albánie 2007 - Macek · Sep 1 – 19, 2007"
+      }
+    ]
   },
   {
     "slug": "unor-grilovani-2006",
     "title": "Únor Grilování 2006",
-    "date": "2006-11-20"
+    "date": "2006-11-20",
+    "localGalleries": [
+      {
+        "slug": "unor-grilovani-2006",
+        "title": "Únor Grilování 2006 · Feb 3 – 4, 2006"
+      }
+    ]
   },
   {
     "slug": "snehove-retezy-2006",
     "title": "Sněhové Řetězy 2006",
-    "date": "2006-11-08"
+    "date": "2006-11-08",
+    "localGalleries": [
+      {
+        "slug": "snehove-retezy-2006",
+        "title": "Sněhové řetězy 2006 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "octoberfest-2006",
     "title": "Octoberfest 2006",
-    "date": "2006-11-04"
+    "date": "2006-11-04",
+    "localGalleries": [
+      {
+        "slug": "octoberfest-2006",
+        "title": "Octoberfest 2006 · Jan 21, 2005 – Sep 23, 2006"
+      }
+    ]
   },
   {
     "slug": "predseda-30",
     "title": "Předseda 30",
-    "date": "2006-10-20"
+    "date": "2006-10-20",
+    "localGalleries": [
+      {
+        "slug": "predseda-30",
+        "title": "Predseda 30 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "sklipek-2006",
     "title": "Sklípek 2006",
-    "date": "2006-10-14"
+    "date": "2006-10-14",
+    "localGalleries": [
+      {
+        "slug": "sklipek-2006",
+        "title": "Sklípek 2006 · Nov 25 – 26, 2006"
+      },
+      {
+        "slug": "sklipek-2006-2",
+        "title": "Sklípek 2006 - 2 · Nov 25 – 26, 2006"
+      }
+    ]
   },
   {
     "slug": "zabijacka-2006",
     "title": "Zabíjačka 2006",
-    "date": "2006-10-12"
+    "date": "2006-10-12",
+    "localGalleries": [
+      {
+        "slug": "zabijacka-2006",
+        "title": "Zabijacka 2006 · Mar 25 – 26, 2006"
+      }
+    ]
   },
   {
     "slug": "bulharsko-2006",
     "title": "Bulharsko 2006",
-    "date": "2006-10-04"
+    "date": "2006-10-04",
+    "localGalleries": []
   },
   {
     "slug": "zimni-mervin-2006",
     "title": "Zimní Mervin 2006",
-    "date": "2006-09-28"
+    "date": "2006-09-28",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-2006",
+        "title": "Zimní Mervin 2006 · Jan 1, 2001 – Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "kola-alpy-2006",
     "title": "Kola Alpy 2006",
-    "date": "2006-09-28"
+    "date": "2006-09-28",
+    "localGalleries": [
+      {
+        "slug": "kola-alpy-2006",
+        "title": "Kola Alpy 2006 · Jul 15 – 17, 2006"
+      }
+    ]
   },
   {
     "slug": "dobyti-sumavy-motorky-2006",
     "title": "Dobytí Šumavy – Motorky 2006",
-    "date": "2006-09-27"
+    "date": "2006-09-27",
+    "localGalleries": [
+      {
+        "slug": "dobyti-sumavy-motorky-2006",
+        "title": "Motorky 2006 · Aug 1 – 6, 2006"
+      }
+    ]
   },
   {
     "slug": "bullmen-svica-2006",
     "title": "Bullmen svíca 2006",
-    "date": "2006-09-26"
+    "date": "2006-09-26",
+    "localGalleries": [
+      {
+        "slug": "bullmen-svica-2006",
+        "title": "Bullmen svíca 2006 · Monday, Jul 31, 2006"
+      }
+    ]
   },
   {
     "slug": "jarni-voda-2006",
     "title": "Jarní voda 2006",
-    "date": "2006-08-25"
+    "date": "2006-08-25",
+    "localGalleries": [
+      {
+        "slug": "jarni-voda-2006",
+        "title": "Jarní voda 2006 · May 12 – 27, 2006"
+      }
+    ]
   },
   {
     "slug": "slovensko-kukavozem",
     "title": "Slovensko kukavozem",
-    "date": "2006-08-21"
+    "date": "2006-08-21",
+    "localGalleries": [
+      {
+        "slug": "slovensko-kukavozem",
+        "title": "Slovensko Avie 2002 · Friday, Nov 18, 2016"
+      }
+    ]
   },
   {
     "slug": "zuberec-2005",
     "title": "Silvestr Zuberec 2005",
-    "date": "2005-12-26"
+    "date": "2005-12-26",
+    "localGalleries": [
+      {
+        "slug": "zuberec-2005",
+        "title": "Zuberec 2005 · Dec 27, 2005 – Jan 2, 2006"
+      },
+      {
+        "slug": "zuberec-2005-2",
+        "title": "Kolatransport 2006 · Feb 4 – 5, 2006"
+      }
+    ]
   },
   {
     "slug": "kdo-navstevuje-nase-stranky",
     "title": "Kdo navštěvuje naše stránky",
-    "date": "2005-10-13"
+    "date": "2005-10-13",
+    "localGalleries": []
   },
   {
     "slug": "jizerska-prdesatka",
     "title": "Jizerská prdesátka",
-    "date": "2005-10-13"
+    "date": "2005-10-13",
+    "localGalleries": []
   },
   {
     "slug": "jarni-voda-2005",
     "title": "Jarní voda 2005",
-    "date": "2005-10-09"
+    "date": "2005-10-09",
+    "localGalleries": [
+      {
+        "slug": "jarni-voda-2005",
+        "title": "Jarní voda 2005 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "zimni-mervin-2005",
     "title": "Zimní Mervin 2005",
-    "date": "2005-09-28"
+    "date": "2005-09-28",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-2005",
+        "title": "Zimní Mervin 2005 · Jan 1 – 3, 2001"
+      }
+    ]
   },
   {
     "slug": "karpaty-2005",
     "title": "Karpaty 2005",
-    "date": "2005-09-28"
+    "date": "2005-09-28",
+    "localGalleries": [
+      {
+        "slug": "karpaty-2005",
+        "title": "Karpaty 2005 · Nov 11 – 13, 2005"
+      }
+    ]
   },
   {
     "slug": "francie-2005",
     "title": "Francie 2005",
-    "date": "2005-09-28"
+    "date": "2005-09-28",
+    "localGalleries": [
+      {
+        "slug": "francie-2005",
+        "title": "Kola Francie 2005 · Friday, Nov 18, 2016"
+      }
+    ]
   },
   {
     "slug": "motorky-2005",
     "title": "Motorky 2005",
-    "date": "2005-09-27"
+    "date": "2005-09-27",
+    "localGalleries": [
+      {
+        "slug": "motorky-2005",
+        "title": "Motorky 2005 · Aug 2 – 10, 2005"
+      }
+    ]
   },
   {
     "slug": "zdenal-30-na-pergole",
     "title": "Zdenál 30 na pergole",
-    "date": "2005-09-25"
+    "date": "2005-09-25",
+    "localGalleries": [
+      {
+        "slug": "zdenal-30-na-pergole",
+        "title": "Zdenál 30 na pergole · May 28 – 29, 2005"
+      }
+    ]
   },
   {
     "slug": "silvestr-2004",
     "title": "Silvestr 2004",
-    "date": "2004-12-27"
+    "date": "2004-12-27",
+    "localGalleries": [
+      {
+        "slug": "silvestr-2004",
+        "title": "Silvestr 2004 · Jan 1, 2001 – Sep 29, 2022"
+      }
+    ]
   },
   {
     "slug": "jarni-voda-2004",
     "title": "Jarní voda 2004",
-    "date": "2004-10-26"
+    "date": "2004-10-26",
+    "localGalleries": [
+      {
+        "slug": "jarni-voda-2004",
+        "title": "Jarní voda 2004 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "sele-pod-hadkem-2004",
     "title": "Sele pod Hádkem 2004",
-    "date": "2004-10-13"
+    "date": "2004-10-13",
+    "localGalleries": [
+      {
+        "slug": "sele-pod-hadkem-2004",
+        "title": "Sele pod Hádkem 2004 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "october-beer-fest-mnichov-2004",
     "title": "October Beer Fest Mnichov 2004",
-    "date": "2004-10-13"
+    "date": "2004-10-13",
+    "localGalleries": []
   },
   {
     "slug": "zimni-mervin-2004",
     "title": "Zimní Mervin 2004",
-    "date": "2004-09-28"
+    "date": "2004-09-28",
+    "localGalleries": [
+      {
+        "slug": "zimni-mervin-2004",
+        "title": "Zimní Mervin 2004 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "beskydy-2004",
     "title": "Beskydy 2004",
-    "date": "2004-09-28"
+    "date": "2004-09-28",
+    "localGalleries": [
+      {
+        "slug": "beskydy-2004",
+        "title": "Beskydy 2004 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "motocyklovy-vylet-dukla-2004-aneb-boje-se-znovu-rozhorely",
     "title": "Motocyklový výlet – Dukla 2004, aneb boje se znovu rozhořely",
-    "date": "2004-09-27"
+    "date": "2004-09-27",
+    "localGalleries": [
+      {
+        "slug": "motocyklovy-vylet-dukla-2004-aneb-boje-se-znovu-rozhorely",
+        "title": "Motorky 2004 - předvýjezdová bečka · Aug 7 – 8, 2004"
+      },
+      {
+        "slug": "motocyklovy-vylet-dukla-2004-aneb-boje-se-znovu-rozhorely-2",
+        "title": "Motorky 2004 · Aug 9 – 13, 2004"
+      },
+      {
+        "slug": "motocyklovy-vylet-dukla-2004-aneb-boje-se-znovu-rozhorely-3",
+        "title": "Motorky 2004 - 2.album · Jan 5, 2001 – Aug 13, 2005"
+      },
+      {
+        "slug": "motocyklovy-vylet-dukla-2004-aneb-boje-se-znovu-rozhorely-4",
+        "title": "Motorky 2004 - 3.album · Jan 4 – 5, 2001"
+      }
+    ]
   },
   {
     "slug": "oslava-30-narozenin-janecky-a-mervina",
     "title": "Oslava 30. narozenin Janecky a Mervina",
-    "date": "2004-09-26"
+    "date": "2004-09-26",
+    "localGalleries": []
   },
   {
     "slug": "mervin-room",
     "title": "Mervin Room",
-    "date": "2004-09-26"
+    "date": "2004-09-26",
+    "localGalleries": []
   },
   {
     "slug": "hannover-berlin-drazdany-2003",
     "title": "Hannover, Berlín, Drážďany 2003",
-    "date": "2003-11-18"
+    "date": "2003-11-18",
+    "localGalleries": [
+      {
+        "slug": "hannover-berlin-drazdany-2003",
+        "title": "Hannover, Berlín, Drážďany 2003 · Jan 1, 2001 – Dec 5, 2016"
+      }
+    ]
   },
   {
     "slug": "silvestr-2003",
     "title": "Silvestr 2003",
-    "date": "2003-10-24"
+    "date": "2003-10-24",
+    "localGalleries": [
+      {
+        "slug": "silvestr-2003",
+        "title": "Silvestr 2003 · Jan 1 – 6, 2001"
+      }
+    ]
   },
   {
     "slug": "pariz-barcelona-2003",
     "title": "Paříž-Barcelona 2003",
-    "date": "2003-10-10"
+    "date": "2003-10-10",
+    "localGalleries": [
+      {
+        "slug": "pariz-barcelona-2003",
+        "title": "Paříž-Barcelona 2003 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "zlate-hory-2003",
     "title": "Zlaté Hory 2003",
-    "date": "2003-09-28"
+    "date": "2003-09-28",
+    "localGalleries": [
+      {
+        "slug": "zlate-hory-2003",
+        "title": "Zlaté hory 2003 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "motorky-2003-slovensky-raj",
     "title": "Motorky 2003 – Slovenský Ráj",
-    "date": "2003-09-27"
+    "date": "2003-09-27",
+    "localGalleries": [
+      {
+        "slug": "motorky-2003-slovensky-raj",
+        "title": "Motorky 2003 · Feb 18, 2001 – Aug 10, 2003"
+      }
+    ]
   },
   {
     "slug": "pyreneje-2002",
     "title": "Pyreneje 2002",
-    "date": "2002-09-28"
+    "date": "2002-09-28",
+    "localGalleries": [
+      {
+        "slug": "pyreneje-2002",
+        "title": "Pyreneje 2002 · Jul 14, 2002 – Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "motorky-2002-slovensko",
     "title": "Motorky 2002 – Slovensko",
-    "date": "2002-09-27"
+    "date": "2002-09-27",
+    "localGalleries": [
+      {
+        "slug": "motorky-2002-slovensko",
+        "title": "Motorky 2002 · Aug 12, 2002 – Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "slovensko-2001-horak",
     "title": "Slovensko 2001 Hořák",
-    "date": "2001-10-04"
+    "date": "2001-10-04",
+    "localGalleries": [
+      {
+        "slug": "slovensko-2001-horak",
+        "title": "Slovensko 2001 Hořák · Sunday, Jan 7, 2001"
+      }
+    ]
   },
   {
     "slug": "adrspach-2001",
     "title": "Adršpach 2001",
-    "date": "2001-09-27"
+    "date": "2001-09-27",
+    "localGalleries": [
+      {
+        "slug": "adrspach-2001",
+        "title": "Motorky Asdršpach 2001 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "morava-2000-horak",
     "title": "Morava 2000 Hořák",
-    "date": "2000-10-04"
+    "date": "2000-10-04",
+    "localGalleries": [
+      {
+        "slug": "morava-2000-horak",
+        "title": "Morava 2000 Hořák · Tuesday, Mar 28, 2000"
+      }
+    ]
   },
   {
     "slug": "motorky-2000-pilsner-urquell",
     "title": "Motorky 2000 – Pilsner Urquell",
-    "date": "2000-09-28"
+    "date": "2000-09-28",
+    "localGalleries": [
+      {
+        "slug": "motorky-2000-pilsner-urquell",
+        "title": "Motorky 2000 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "motorky-1999",
     "title": "Motorky 1999",
-    "date": "1999-09-28"
+    "date": "1999-09-28",
+    "localGalleries": [
+      {
+        "slug": "motorky-1999",
+        "title": "Motorky 1999 · Monday, Dec 4, 2023"
+      }
+    ]
   },
   {
     "slug": "motorky-1998",
     "title": "Motorky 1998",
-    "date": "1998-09-28"
+    "date": "1998-09-28",
+    "localGalleries": [
+      {
+        "slug": "motorky-1998",
+        "title": "Motorky 1998 · Sunday, Aug 25, 2024"
+      }
+    ]
   },
   {
     "slug": "prehrada-sec-1996-ii-rocnik",
     "title": "Přehrada Seč 1996 – II. ročník",
-    "date": "1996-09-27"
+    "date": "1996-09-27",
+    "localGalleries": [
+      {
+        "slug": "prehrada-sec-1996-ii-rocnik",
+        "title": "Motorky 1996 - Seč · Wednesday, May 10, 2023"
+      }
+    ]
   }
 ]

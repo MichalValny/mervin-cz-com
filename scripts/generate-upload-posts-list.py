@@ -23,6 +23,14 @@ def main() -> None:
             "slug": post["slug"],
             "title": decode_title(post.get("title", post["slug"])),
             "date": post.get("date", ""),
+            "localGalleries": [
+                {
+                    "slug": str(gallery.get("slug") or "").strip(),
+                    "title": decode_title(gallery.get("title", gallery.get("slug", ""))),
+                }
+                for gallery in (post.get("localGalleries") or [])
+                if gallery.get("slug")
+            ],
         }
         for post in posts
         if post.get("slug")
