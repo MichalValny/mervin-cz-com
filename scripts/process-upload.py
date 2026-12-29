@@ -177,6 +177,7 @@ def process_upload(staging_path: Path, meta: dict) -> dict:
         "slug": slug,
         "path": f"/{year}/{month:02d}/{day:02d}/{slug}/",
         "date": meta["date"],
+        "author": str(meta.get("author") or "").strip() or "Mervin",
         "year": year,
         "month": month,
         "day": day,

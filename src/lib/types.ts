@@ -31,6 +31,8 @@ export interface PostMeta {
   slug: string;
   path: string;
   date: string;
+  /** Display author; empty string when unknown. */
+  author?: string;
   year: number;
   month: number;
   day: number;

@@ -74,6 +74,16 @@ def strip_gallery_widgets(html: str):
     return html.strip()
 
 
+def get_post_author(post):
+    embedded = post.get("_embedded", {})
+    authors = embedded.get("author", [])
+    if authors:
+        name = authors[0].get("name")
+        if name:
+            return str(name).strip()
+    return ""
+
+
 def get_featured_image(post):
     embedded = post.get("_embedded", {})
     media = embedded.get("wp:featuredmedia", [])
@@ -120,6 +130,7 @@ def process_post(post, cat_map):
         "slug": slug,
         "path": path,
         "date": date,
+        "author": get_post_author(post),
         "year": int(parts[0]),
         "month": int(parts[1]),
         "day": int(parts[2]),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Overwrite post HTML from an edit-text upload bundle."""
+"""Overwrite post HTML and metadata from an edit-text (Upravit článek) upload bundle."""
 
 from __future__ import annotations
 
@@ -25,6 +25,20 @@ def decode_post_title(raw: str) -> str:
     return html.unescape(raw)
 
 
+def apply_post_date(post: dict, date: str) -> None:
+    parts = date.split("-")
+    if len(parts) != 3:
+        raise SystemExit(f"Invalid date: {date}")
+    year, month, day = int(parts[0]), int(parts[1]), int(parts[2])
+    slug = post["slug"]
+    post["date"] = date
+    post["year"] = year
+    post["month"] = month
+    post["day"] = day
+    post["path"] = f"/{year}/{month:02d}/{day:02d}/{slug}/"
+    post["link"] = f"https://www.mervin-cz.com/{year}/{month:02d}/{day:02d}/{slug}/"
+
+
 def process_edit(meta: dict) -> dict:
     if meta.get("mode") != "edit-text":
         raise SystemExit("Upload bundle is not edit-text mode.")
@@ -35,6 +49,12 @@ def process_edit(meta: dict) -> dict:
         raise SystemExit("Missing postSlug in metadata.")
     if not text:
         raise SystemExit("Missing text in metadata.")
+
+    date = str(meta.get("date") or "").strip()
+    if not date:
+        raise SystemExit("Missing date in metadata.")
+
+    author = str(meta.get("author") or "").strip()
 
     posts = json.loads(POSTS_PATH.read_text(encoding="utf-8"))
     post = next((item for item in posts if item.get("slug") == post_slug), None)
@@ -48,6 +68,9 @@ def process_edit(meta: dict) -> dict:
     content_path.write_text(paragraphs_to_html(text) + "\n", encoding="utf-8")
 
     post["excerpt"] = make_excerpt(text)
+    post["author"] = author
+    apply_post_date(post, date)
+
     POSTS_PATH.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     title = str(meta.get("title") or "").strip() or decode_post_title(post.get("title", post_slug))
@@ -55,6 +78,7 @@ def process_edit(meta: dict) -> dict:
         "slug": post_slug,
         "title": title,
         "mode": "edit-text",
+        "path": post["path"],
     }
 
 

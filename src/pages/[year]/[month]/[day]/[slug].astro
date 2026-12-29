@@ -3,7 +3,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import GalleryEmbed from '../../../../components/GalleryEmbed.astro';
 import PhotoGallery from '../../../../components/PhotoGallery.astro';
 import { posts } from '../../../../lib/data';
-import { decodeHtml, formatArticleContent, formatDate, getExcerpt, getPostImage, resolveImageUrl } from '../../../../lib/utils';
+import { decodeHtml, formatArticleContent, formatPostMeta, getExcerpt, getPostImage, resolveImageUrl } from '../../../../lib/utils';
 
 export function getStaticPaths() {
   return posts.map((post) => ({
@@ -32,7 +32,7 @@ const articleContent = post.content ? formatArticleContent(post.content) : '';
           <a href={`/kategorie/${category.slug}/`} class="article-category">{category.name}</a>
         )}
         <h1 class="article-title">{title}</h1>
-        <div class="article-meta">{formatDate(post.date)}</div>
+        <div class="article-meta">{formatPostMeta(post)}</div>
       </header>
 
       {post.localGalleries?.map((gallery, index) => (
