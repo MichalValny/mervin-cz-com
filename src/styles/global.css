@@ -1641,6 +1641,27 @@ body.photo-gallery-open {
   color: var(--color-text-muted);
 }
 
+.upload-existing-gallery-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.upload-existing-gallery-item label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.upload-existing-gallery-item input {
+  margin-top: 0.2rem;
+}
+
 @media (max-width: 640px) {
   .upload-panel {
     padding: 1.25rem;

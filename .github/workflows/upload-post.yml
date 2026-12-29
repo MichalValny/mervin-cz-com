@@ -2,7 +2,7 @@ name: Upload post
 
 on:
   repository_dispatch:
-    types: [process-upload, process-edit]
+    types: [process-upload, process-edit, process-edit-galleries]
   workflow_dispatch:
     inputs:
       upload_id:
@@ -20,6 +20,7 @@ on:
         options:
           - upload
           - edit
+          - edit-galleries
         default: upload
 
 permissions:
@@ -64,7 +65,9 @@ jobs:
           echo "Upload ID: ${UPLOAD_ID}"
           echo "Dispatch action: ${DISPATCH_ACTION}"
           MANUAL_MODE="${{ github.event.inputs.mode }}"
-          if [ "$DISPATCH_ACTION" = "process-edit" ] || [ "$MANUAL_MODE" = "edit" ]; then
+          if [ "$DISPATCH_ACTION" = "process-edit-galleries" ] || [ "$MANUAL_MODE" = "edit-galleries" ]; then
+            python3 scripts/process-edit-galleries.py "$UPLOAD_ID" > upload-result.json
+          elif [ "$DISPATCH_ACTION" = "process-edit" ] || [ "$MANUAL_MODE" = "edit" ]; then
             python3 scripts/process-edit.py "$UPLOAD_ID" > upload-result.json
           else
             python3 scripts/process-upload.py "$UPLOAD_ID" > upload-result.json
@@ -95,6 +98,17 @@ jobs:
               "Mění se pouze \`src/content/posts/${SLUG}.html\`." \
               "Po kontrole prosím sloučte tento PR. Deploy proběhne automaticky.")"
             PATHS="src/content/posts/${SLUG}.html"
+          elif [ "$MODE" = "edit-galleries" ]; then
+            PR_TITLE="Edit galleries: ${TITLE}"
+            BODY="$(printf '%s\n' \
+              "Automatická úprava galerií od **${UPLOAD_AUTHOR}**." \
+              "" \
+              "Článek: \`${SLUG}\`" \
+              "Upload ID: \`${UPLOAD_ID}\`" \
+              "" \
+              "Mění se \`src/data/posts.json\` a složky v \`public/galleries/\`." \
+              "Po kontrole prosím sloučte tento PR. Deploy proběhne automaticky.")"
+            PATHS="src/data/posts.json public/galleries"
           else
             PR_TITLE="Upload: ${TITLE}"
             BODY="$(printf '%s\n' \

@@ -93,6 +93,106 @@ function normalizeGalleriesInput(body) {
   ];
 }
 
+function validateSlugList(value, fieldName) {
+  if (!Array.isArray(value)) {
+    return { error: `Neplatný seznam ${fieldName}.` };
+  }
+  const slugs = [];
+  for (const entry of value) {
+    const slug = String(entry ?? '').trim();
+    if (!slug) {
+      continue;
+    }
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) {
+      return { error: `Neplatný slug galerie: ${slug}` };
+    }
+    slugs.push(slug);
+  }
+  return { value: slugs };
+}
+
+function validateNewGalleriesOnly(body, config) {
+  const galleriesInput = Array.isArray(body?.galleries) ? body.galleries : [];
+  if (galleriesInput.length === 0) {
+    return { value: [] };
+  }
+
+  let totalFiles = 0;
+  const normalizedGalleries = [];
+
+  for (let galleryIndex = 0; galleryIndex < galleriesInput.length; galleryIndex += 1) {
+    const gallery = galleriesInput[galleryIndex];
+    const galleryTitle = String(gallery?.galleryTitle ?? '').trim();
+    const gallerySlug = String(gallery?.gallerySlug ?? '').trim();
+    const files = Array.isArray(gallery?.files) ? gallery.files : [];
+
+    if (!galleryTitle) {
+      return { error: `Nová galerie ${galleryIndex + 1} musí mít název.` };
+    }
+    if (files.length === 0) {
+      return { error: `Nová galerie „${galleryTitle}“ musí mít alespoň jednu fotografii.` };
+    }
+
+    const normalizedFiles = [];
+    for (const file of files) {
+      const validated = validateFileEntry(file, config);
+      if (validated.error) {
+        return validated;
+      }
+      normalizedFiles.push(validated.value);
+    }
+
+    totalFiles += normalizedFiles.length;
+    normalizedGalleries.push({
+      galleryTitle,
+      gallerySlug: gallerySlug || undefined,
+      files: normalizedFiles,
+    });
+  }
+
+  if (totalFiles > config.maxFiles) {
+    return { error: `Maximum je ${config.maxFiles} fotografií celkem.` };
+  }
+
+  return { value: normalizedGalleries };
+}
+
+function validateEditGalleriesPayload(body, config) {
+  const postSlug = String(body?.postSlug ?? '').trim();
+  const title = String(body?.title ?? '').trim();
+  const deleteParsed = validateSlugList(body?.deleteGallerySlugs, 'galerií ke smazání');
+  if (deleteParsed.error) {
+    return deleteParsed;
+  }
+  const newGalleries = validateNewGalleriesOnly(body, config);
+  if (newGalleries.error) {
+    return newGalleries;
+  }
+
+  if (!postSlug) {
+    return { error: 'Vyberte článek k úpravě.' };
+  }
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(postSlug)) {
+    return { error: 'Neplatný identifikátor článku.' };
+  }
+  if (!title) {
+    return { error: 'Chybí název článku pro PR.' };
+  }
+  if (deleteParsed.value.length === 0 && newGalleries.value.length === 0) {
+    return { error: 'Označte galerie ke smazání nebo přidejte alespoň jednu novou galerii.' };
+  }
+
+  return {
+    value: {
+      mode: 'edit-galleries',
+      postSlug,
+      title,
+      deleteGallerySlugs: deleteParsed.value,
+      galleries: newGalleries.value,
+    },
+  };
+}
+
 function validateEditTextPayload(body) {
   const postSlug = String(body?.postSlug ?? '').trim();
   const text = String(body?.text ?? '').trim();
@@ -194,6 +294,9 @@ function validatePreparePayload(body, config) {
   if (mode === 'edit-text') {
     return validateEditTextPayload(body);
   }
+  if (mode === 'edit-galleries') {
+    return validateEditGalleriesPayload(body, config);
+  }
   return validateNewPostPayload(body, config);
 }
 
@@ -253,6 +356,62 @@ async function handlePrepare(event, config) {
       uploadId,
       uploads: [],
       mode: 'edit-text',
+    }, event.headers?.origin, config.allowedOrigins);
+  }
+
+  if (validated.value.mode === 'edit-galleries') {
+    const uploadMeta = {
+      uploadId,
+      author: auth.username,
+      createdAt: new Date().toISOString(),
+      storageBucket: config.bucket,
+      storagePrefix: config.prefix,
+      metaKey,
+      status: 'preparing',
+      mode: 'edit-galleries',
+      postSlug: validated.value.postSlug,
+      title: validated.value.title,
+      deleteGallerySlugs: validated.value.deleteGallerySlugs,
+      galleries: [],
+    };
+
+    const uploads = [];
+    const flatFiles = [];
+
+    for (let galleryIndex = 0; galleryIndex < validated.value.galleries.length; galleryIndex += 1) {
+      const gallery = validated.value.galleries[galleryIndex];
+      const photoKeys = [];
+      const galleryIndexOneBased = galleryIndex + 1;
+
+      for (let photoIndex = 0; photoIndex < gallery.files.length; photoIndex += 1) {
+        const file = gallery.files[photoIndex];
+        const key = buildGalleryPhotoKey(config.prefix, uploadId, galleryIndexOneBased, photoIndex + 1, file.name);
+        photoKeys.push(key);
+        flatFiles.push(file);
+        uploads.push({
+          key,
+          url: await createPresignedPutUrl(config.bucket, key, file.type),
+          name: file.name,
+          contentType: file.type,
+          galleryIndex: galleryIndexOneBased,
+          photoIndex: photoIndex + 1,
+        });
+      }
+
+      uploadMeta.galleries.push({
+        galleryTitle: gallery.galleryTitle,
+        gallerySlug: gallery.gallerySlug,
+        photoKeys,
+      });
+    }
+
+    await putJson(config.bucket, metaKey, uploadMeta);
+
+    return jsonResponse(200, {
+      uploadId,
+      uploads,
+      mode: 'edit-galleries',
+      fileCount: flatFiles.length,
     }, event.headers?.origin, config.allowedOrigins);
   }
 
@@ -337,7 +496,7 @@ async function handleComplete(event, config) {
   const mode = meta.mode ?? (meta.postSlug ? 'edit-text' : 'new-post');
   const photoKeys = collectPhotoKeysFromMeta(meta);
 
-  if (mode !== 'edit-text') {
+  if (photoKeys.length > 0) {
     for (const key of photoKeys) {
       if (!(await objectExists(config.bucket, key))) {
         return jsonResponse(400, { error: 'Některé fotografie ještě nebyly nahrány. Zkuste to znovu.' }, event.headers?.origin, config.allowedOrigins);
@@ -350,7 +509,12 @@ async function handleComplete(event, config) {
   meta.mode = mode;
   await putJson(config.bucket, metaKey, meta);
 
-  const eventType = mode === 'edit-text' ? 'process-edit' : 'process-upload';
+  let eventType = 'process-upload';
+  if (mode === 'edit-text') {
+    eventType = 'process-edit';
+  } else if (mode === 'edit-galleries') {
+    eventType = 'process-edit-galleries';
+  }
 
   try {
     await triggerProcessWorkflow({
@@ -369,9 +533,12 @@ async function handleComplete(event, config) {
     }, event.headers?.origin, config.allowedOrigins);
   }
 
-  const message = mode === 'edit-text'
-    ? 'Úprava textu byla odeslána ke schválení. Po schválení se změna objeví na webu.'
-    : 'Příspěvek byl odeslán ke schválení. Po schválení se objeví na webu.';
+  let message = 'Příspěvek byl odeslán ke schválení. Po schválení se objeví na webu.';
+  if (mode === 'edit-text') {
+    message = 'Úprava textu byla odeslána ke schválení. Po schválení se změna objeví na webu.';
+  } else if (mode === 'edit-galleries') {
+    message = 'Úprava galerií byla odeslána ke schválení. Po schválení se změna objeví na webu.';
+  }
 
   return jsonResponse(200, {
     ok: true,

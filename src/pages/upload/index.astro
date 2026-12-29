@@ -44,6 +44,9 @@ const maxFiles = 200;
           <button type="button" class="upload-mode-tab" id="upload-tab-edit" role="tab" aria-selected="false">
             Upravit text
           </button>
+          <button type="button" class="upload-mode-tab" id="upload-tab-edit-galleries" role="tab" aria-selected="false">
+            Upravit galerie
+          </button>
         </div>
 
         <form class="upload-form" id="upload-submit-form">
@@ -99,6 +102,30 @@ const maxFiles = 200;
             </label>
           </div>
 
+          <div id="upload-edit-galleries-section" hidden>
+            <p class="upload-edit-note">
+              Přidejte nové galerie nebo označte stávající ke smazání. Text článku, rubrika, datum a nadpis zůstanou beze změny.
+            </p>
+            <label class="upload-field">
+              <span>Článek</span>
+              <select name="editGalleriesPostSlug" id="upload-edit-galleries-post-select" required>
+                <option value="">Vyberte článek…</option>
+              </select>
+            </label>
+            <div class="upload-field" id="upload-existing-galleries-wrap" hidden>
+              <span>Stávající galerie</span>
+              <ul class="upload-existing-gallery-list" id="upload-existing-gallery-list"></ul>
+            </div>
+            <div class="upload-field">
+              <span>Nové galerie</span>
+              <div class="upload-gallery-list" id="upload-edit-gallery-list"></div>
+              <button type="button" class="upload-button upload-button--ghost" id="upload-edit-add-gallery">
+                Přidat novou galerii
+              </button>
+              <p class="upload-gallery-total-hint" id="upload-edit-gallery-total-hint"></p>
+            </div>
+          </div>
+
           <p class="upload-status" id="upload-status" hidden></p>
           <p class="upload-error" id="upload-submit-error" hidden></p>
 
@@ -146,19 +173,31 @@ const maxFiles = 200;
 
     const tabNew = document.getElementById('upload-tab-new');
     const tabEdit = document.getElementById('upload-tab-edit');
+    const tabEditGalleries = document.getElementById('upload-tab-edit-galleries');
     const newPostSection = document.getElementById('upload-new-post-section');
     const editTextSection = document.getElementById('upload-edit-text-section');
+    const editGalleriesSection = document.getElementById('upload-edit-galleries-section');
     const galleryListEl = document.getElementById('upload-gallery-list');
     const galleryTotalHint = document.getElementById('upload-gallery-total-hint');
     const addGalleryBtn = document.getElementById('upload-add-gallery');
+    const editGalleryListEl = document.getElementById('upload-edit-gallery-list');
+    const editGalleryTotalHint = document.getElementById('upload-edit-gallery-total-hint');
+    const editAddGalleryBtn = document.getElementById('upload-edit-add-gallery');
     const editPostSelect = document.getElementById('upload-edit-post-select');
+    const editGalleriesPostSelect = document.getElementById('upload-edit-galleries-post-select');
     const editTextArea = document.getElementById('upload-edit-text');
+    const existingGalleriesWrap = document.getElementById('upload-existing-galleries-wrap');
+    const existingGalleryListEl = document.getElementById('upload-existing-gallery-list');
 
-    /** @type {'new-post' | 'edit-text'} */
+    /** @type {'new-post' | 'edit-text' | 'edit-galleries'} */
     let editorMode = 'new-post';
     /** @type {Array<{ id: string, galleryTitle: string, gallerySlug: string, files: File[] }>} */
     let galleryBlocks = [];
-    /** @type {Array<{ slug: string, title: string, date: string }>} */
+    /** @type {Array<{ id: string, galleryTitle: string, gallerySlug: string, files: File[] }>} */
+    let editNewGalleryBlocks = [];
+    /** @type {Set<string>} */
+    let galleriesMarkedForDelete = new Set();
+    /** @type {Array<{ slug: string, title: string, date: string, localGalleries?: Array<{ slug: string, title: string }> }>} */
     let postsList = [];
     let postsListLoaded = false;
 
@@ -171,21 +210,41 @@ const maxFiles = 200;
       };
     }
 
-    function countTotalFiles() {
-      return galleryBlocks.reduce((sum, block) => sum + block.files.length, 0);
+    function activeGalleryBlocks() {
+      return editorMode === 'edit-galleries' ? editNewGalleryBlocks : galleryBlocks;
+    }
+
+    function activeGalleryListEl() {
+      return editorMode === 'edit-galleries' ? editGalleryListEl : galleryListEl;
+    }
+
+    function activeGalleryHintEl() {
+      return editorMode === 'edit-galleries' ? editGalleryTotalHint : galleryTotalHint;
+    }
+
+    function countTotalFiles(blocks = activeGalleryBlocks()) {
+      return blocks.reduce((sum, block) => sum + block.files.length, 0);
     }
 
     function updateGalleryHint() {
-      if (!galleryTotalHint) return;
+      const hintEl = activeGalleryHintEl();
+      if (!hintEl) return;
       const total = countTotalFiles();
-      galleryTotalHint.textContent = `Celkem ${total} / ${maxFiles} fotografií. Každá galerie musí mít alespoň jednu fotku.`;
+      const suffix = editorMode === 'edit-galleries'
+        ? ' (pouze nové galerie).'
+        : '. Každá galerie musí mít alespoň jednu fotku.';
+      hintEl.textContent = `Celkem ${total} / ${maxFiles} fotografií${suffix}`;
     }
 
     function renderGalleryBlocks() {
-      if (!galleryListEl) return;
-      galleryListEl.innerHTML = '';
+      const listEl = activeGalleryListEl();
+      const blocks = activeGalleryBlocks();
+      const isEditGalleries = editorMode === 'edit-galleries';
+      const minBlocks = isEditGalleries ? 0 : 1;
+      if (!listEl) return;
+      listEl.innerHTML = '';
 
-      galleryBlocks.forEach((block, blockIndex) => {
+      blocks.forEach((block, blockIndex) => {
         const wrap = document.createElement('div');
         wrap.className = 'upload-gallery-block';
         wrap.dataset.galleryId = block.id;
@@ -195,7 +254,7 @@ const maxFiles = 200;
 
         const title = document.createElement('h3');
         title.className = 'upload-gallery-block-title';
-        title.textContent = `Galerie ${blockIndex + 1}`;
+        title.textContent = isEditGalleries ? `Nová galerie ${blockIndex + 1}` : `Galerie ${blockIndex + 1}`;
 
         const actions = document.createElement('div');
         actions.className = 'upload-gallery-block-actions';
@@ -207,9 +266,9 @@ const maxFiles = 200;
         upBtn.disabled = blockIndex === 0;
         upBtn.addEventListener('click', () => {
           if (blockIndex === 0) return;
-          const tmp = galleryBlocks[blockIndex - 1];
-          galleryBlocks[blockIndex - 1] = galleryBlocks[blockIndex];
-          galleryBlocks[blockIndex] = tmp;
+          const tmp = blocks[blockIndex - 1];
+          blocks[blockIndex - 1] = blocks[blockIndex];
+          blocks[blockIndex] = tmp;
           renderGalleryBlocks();
         });
 
@@ -217,22 +276,26 @@ const maxFiles = 200;
         downBtn.type = 'button';
         downBtn.textContent = '↓';
         downBtn.title = 'Posunout dolů';
-        downBtn.disabled = blockIndex === galleryBlocks.length - 1;
+        downBtn.disabled = blockIndex === blocks.length - 1;
         downBtn.addEventListener('click', () => {
-          if (blockIndex >= galleryBlocks.length - 1) return;
-          const tmp = galleryBlocks[blockIndex + 1];
-          galleryBlocks[blockIndex + 1] = galleryBlocks[blockIndex];
-          galleryBlocks[blockIndex] = tmp;
+          if (blockIndex >= blocks.length - 1) return;
+          const tmp = blocks[blockIndex + 1];
+          blocks[blockIndex + 1] = blocks[blockIndex];
+          blocks[blockIndex] = tmp;
           renderGalleryBlocks();
         });
 
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
         removeBtn.textContent = 'Odebrat';
-        removeBtn.disabled = galleryBlocks.length <= 1;
+        removeBtn.disabled = blocks.length <= minBlocks;
         removeBtn.addEventListener('click', () => {
-          if (galleryBlocks.length <= 1) return;
-          galleryBlocks = galleryBlocks.filter((item) => item.id !== block.id);
+          if (blocks.length <= minBlocks) return;
+          if (isEditGalleries) {
+            editNewGalleryBlocks = editNewGalleryBlocks.filter((item) => item.id !== block.id);
+          } else {
+            galleryBlocks = galleryBlocks.filter((item) => item.id !== block.id);
+          }
           renderGalleryBlocks();
         });
 
@@ -248,7 +311,7 @@ const maxFiles = 200;
         titleInput.maxLength = 160;
         titleInput.placeholder = 'Zobrazí se nad fotkami';
         titleInput.value = block.galleryTitle;
-        titleInput.required = editorMode === 'new-post';
+        titleInput.required = !isEditGalleries && editorMode === 'new-post';
         titleInput.addEventListener('input', () => {
           block.galleryTitle = titleInput.value;
         });
@@ -297,7 +360,7 @@ const maxFiles = 200;
 
         function setBlockFiles(fileListLike) {
           const incoming = [...fileListLike];
-          const others = countTotalFiles() - block.files.length;
+          const others = countTotalFiles(blocks) - block.files.length;
           if (others + incoming.length > maxFiles) {
             showError(submitError, `Maximum je ${maxFiles} fotografií celkem.`);
             return;
@@ -329,7 +392,7 @@ const maxFiles = 200;
 
         wrap.appendChild(dropzone);
         wrap.appendChild(fileList);
-        galleryListEl.appendChild(wrap);
+        listEl.appendChild(wrap);
         renderBlockFiles();
       });
 
@@ -338,18 +401,75 @@ const maxFiles = 200;
 
     function resetGalleryBlocks() {
       galleryBlocks = [createGalleryBlock()];
+      editNewGalleryBlocks = [];
+      galleriesMarkedForDelete = new Set();
+      renderExistingGalleries();
       renderGalleryBlocks();
+    }
+
+    function populatePostSelect(selectEl) {
+      if (!(selectEl instanceof HTMLSelectElement)) return;
+      selectEl.innerHTML = '<option value="">Vyberte článek…</option>';
+      postsList.forEach((post) => {
+        const option = document.createElement('option');
+        option.value = post.slug;
+        const dateLabel = post.date ? ` (${post.date})` : '';
+        option.textContent = `${post.title}${dateLabel}`;
+        selectEl.appendChild(option);
+      });
+    }
+
+    function renderExistingGalleries() {
+      if (!existingGalleryListEl || !existingGalleriesWrap) return;
+      existingGalleryListEl.innerHTML = '';
+      const slug = editGalleriesPostSelect instanceof HTMLSelectElement
+        ? editGalleriesPostSelect.value.trim()
+        : '';
+      const post = postsList.find((item) => item.slug === slug);
+      const galleries = post?.localGalleries ?? [];
+      if (!slug || galleries.length === 0) {
+        existingGalleriesWrap.hidden = true;
+        return;
+      }
+      existingGalleriesWrap.hidden = false;
+      galleries.forEach((gallery) => {
+        const item = document.createElement('li');
+        item.className = 'upload-existing-gallery-item';
+        const label = document.createElement('label');
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.name = 'deleteGallery';
+        checkbox.value = gallery.slug;
+        checkbox.checked = galleriesMarkedForDelete.has(gallery.slug);
+        checkbox.addEventListener('change', () => {
+          if (checkbox.checked) {
+            galleriesMarkedForDelete.add(gallery.slug);
+          } else {
+            galleriesMarkedForDelete.delete(gallery.slug);
+          }
+        });
+        const text = document.createElement('span');
+        text.textContent = `${gallery.title} (${gallery.slug})`;
+        label.append(checkbox, text);
+        item.appendChild(label);
+        existingGalleryListEl.appendChild(item);
+      });
     }
 
     function setEditorMode(mode) {
       editorMode = mode;
       const isNew = mode === 'new-post';
+      const isEditText = mode === 'edit-text';
+      const isEditGalleries = mode === 'edit-galleries';
       tabNew?.classList.toggle('is-active', isNew);
-      tabEdit?.classList.toggle('is-active', !isNew);
+      tabEdit?.classList.toggle('is-active', isEditText);
+      tabEditGalleries?.classList.toggle('is-active', isEditGalleries);
       tabNew?.setAttribute('aria-selected', isNew ? 'true' : 'false');
-      tabEdit?.setAttribute('aria-selected', !isNew ? 'true' : 'false');
+      tabEdit?.setAttribute('aria-selected', isEditText ? 'true' : 'false');
+      tabEditGalleries?.setAttribute('aria-selected', isEditGalleries ? 'true' : 'false');
       if (newPostSection) newPostSection.hidden = !isNew;
-      if (editTextSection) editTextSection.hidden = isNew;
+      if (editTextSection) editTextSection.hidden = !isEditText;
+      if (editGalleriesSection) editGalleriesSection.hidden = !isEditGalleries;
 
       const titleInput = submitForm?.querySelector('input[name="title"]');
       const categorySelect = submitForm?.querySelector('select[name="categorySlug"]');
@@ -359,10 +479,23 @@ const maxFiles = 200;
       if (categorySelect instanceof HTMLSelectElement) categorySelect.required = isNew;
       if (dateInput instanceof HTMLInputElement) dateInput.required = isNew;
       if (textInput instanceof HTMLTextAreaElement) textInput.required = isNew;
-      if (editPostSelect instanceof HTMLSelectElement) editPostSelect.required = !isNew;
-      if (editTextArea instanceof HTMLTextAreaElement) editTextArea.required = !isNew;
+      if (editPostSelect instanceof HTMLSelectElement) {
+        editPostSelect.required = isEditText;
+        editPostSelect.disabled = !isEditText;
+      }
+      if (editGalleriesPostSelect instanceof HTMLSelectElement) {
+        editGalleriesPostSelect.required = isEditGalleries;
+        editGalleriesPostSelect.disabled = !isEditGalleries;
+      }
+      if (editTextArea instanceof HTMLTextAreaElement) {
+        editTextArea.required = isEditText;
+        editTextArea.disabled = !isEditText;
+      }
 
-      if (galleryListEl) renderGalleryBlocks();
+      renderGalleryBlocks();
+      if (isEditGalleries) {
+        renderExistingGalleries();
+      }
     }
 
     async function loadPostsList() {
@@ -372,15 +505,8 @@ const maxFiles = 200;
         if (!response.ok) throw new Error('Seznam článků není dostupný.');
         postsList = await response.json();
         postsListLoaded = true;
-        if (!(editPostSelect instanceof HTMLSelectElement)) return;
-        editPostSelect.innerHTML = '<option value="">Vyberte článek…</option>';
-        postsList.forEach((post) => {
-          const option = document.createElement('option');
-          option.value = post.slug;
-          const dateLabel = post.date ? ` (${post.date})` : '';
-          option.textContent = `${post.title}${dateLabel}`;
-          editPostSelect.appendChild(option);
-        });
+        populatePostSelect(editPostSelect);
+        populatePostSelect(editGalleriesPostSelect);
       } catch (error) {
         showError(
           submitError,
@@ -484,8 +610,23 @@ const maxFiles = 200;
       await loadPostsList();
     });
 
+    tabEditGalleries?.addEventListener('click', async () => {
+      setEditorMode('edit-galleries');
+      await loadPostsList();
+    });
+
+    editGalleriesPostSelect?.addEventListener('change', () => {
+      galleriesMarkedForDelete = new Set();
+      renderExistingGalleries();
+    });
+
     addGalleryBtn?.addEventListener('click', () => {
       galleryBlocks.push(createGalleryBlock());
+      renderGalleryBlocks();
+    });
+
+    editAddGalleryBtn?.addEventListener('click', () => {
+      editNewGalleryBlocks.push(createGalleryBlock());
       renderGalleryBlocks();
     });
 
@@ -576,6 +717,49 @@ const maxFiles = 200;
             text,
             title: selected.title,
           };
+        } else if (editorMode === 'edit-galleries') {
+          const postSlug = String(data.get('editGalleriesPostSlug') ?? '').trim();
+          const selected = postsList.find((post) => post.slug === postSlug);
+          if (!selected) {
+            throw new Error('Vyberte článek k úpravě.');
+          }
+          const deleteGallerySlugs = [...galleriesMarkedForDelete];
+          const existingCount = selected.localGalleries?.length ?? 0;
+          const remaining = existingCount - deleteGallerySlugs.length;
+          if (deleteGallerySlugs.length === 0 && editNewGalleryBlocks.length === 0) {
+            throw new Error('Označte galerie ke smazání nebo přidejte novou galerii.');
+          }
+          if (remaining < 1 && editNewGalleryBlocks.length === 0) {
+            throw new Error('Článek musí mít alespoň jednu galerii — přidejte novou před smazáním všech stávajících.');
+          }
+          for (const block of editNewGalleryBlocks) {
+            if (!block.galleryTitle.trim()) {
+              throw new Error('Každá nová galerie musí mít název.');
+            }
+            if (block.files.length === 0) {
+              throw new Error(`Nová galerie „${block.galleryTitle || 'bez názvu'}“ musí mít alespoň jednu fotografii.`);
+            }
+          }
+          const total = countTotalFiles(editNewGalleryBlocks);
+          if (total > maxFiles) {
+            throw new Error(`Maximum je ${maxFiles} fotografií celkem.`);
+          }
+          payload = {
+            mode: 'edit-galleries',
+            postSlug,
+            title: selected.title,
+            deleteGallerySlugs,
+            galleries: editNewGalleryBlocks.map((block) => ({
+              galleryTitle: block.galleryTitle.trim(),
+              gallerySlug: block.gallerySlug.trim(),
+              files: block.files.map((file) => ({
+                name: file.name,
+                size: file.size,
+                type: file.type,
+              })),
+            })),
+          };
+          filesToUpload = editNewGalleryBlocks.flatMap((block) => block.files);
         } else {
           if (galleryBlocks.length === 0) {
             throw new Error('Přidejte alespoň jednu galerii.');

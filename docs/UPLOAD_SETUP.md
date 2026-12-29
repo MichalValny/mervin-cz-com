@@ -1,6 +1,6 @@
 # Upload portal – setup
 
-Webové nahrávání příspěvků je na `/upload/`. Po přihlášení uživatel vybere režim **Nový příspěvek** nebo **Upravit text**; systém vytvoří **Pull Request** ke schválení.
+Webové nahrávání příspěvků je na `/upload/`. Po přihlášení uživatel vybere režim **Nový příspěvek**, **Upravit text** nebo **Upravit galerie**; systém vytvoří **Pull Request** ke schválení.
 
 ## Účty
 
@@ -24,7 +24,7 @@ V repozitáři **Settings → Secrets and variables → Actions**:
 
 ### `UPLOAD_GITHUB_TOKEN` — povinná oprávnění
 
-Token musí umět spustit GitHub event `repository_dispatch` typů **`process-upload`** a **`process-edit`**. Bez toho `/complete` vrátí chybu 502.
+Token musí umět spustit GitHub event `repository_dispatch` typů **`process-upload`**, **`process-edit`** a **`process-edit-galleries`**. Bez toho `/complete` vrátí chybu 502.
 
 Workflow `upload-post.yml` používá `UPLOAD_GITHUB_TOKEN` jako `GH_TOKEN` při `gh pr create` (s fallbackem na `github.token`, pokud secret chybí).
 
@@ -104,6 +104,18 @@ Starší uploady s jednou složkou `photos/` a polem `photoKeys` v `meta.json` z
 5. Přepíše pouze `src/content/posts/{slug}.html` — **nemění** `posts.json` ani galerie
 6. PR: `Edit text: {název}`
 
+## Tok dat – úprava galerií
+
+1. Režim **Upravit galerie** na `/upload/`
+2. Výběr článku ze seznamu (`/upload/posts-list.json` včetně `localGalleries` u každého článku)
+3. Označení stávajících galerií ke smazání a/nebo přidání nových galerií (název, volitelný slug, fotky)
+4. API uloží `meta.json` s `mode: "edit-galleries"`, `deleteGallerySlugs` a případně nové galerie ve složkách `g1/`, `g2/`, …
+5. `repository_dispatch` **process-edit-galleries** → workflow `upload-post.yml`, skript `scripts/process-edit-galleries.py`
+6. Aktualizuje `src/data/posts.json` (`localGalleries`, `featuredImage`), přidá nebo odstraní složky v `public/galleries/` — **nemění** HTML text článku
+7. PR: `Edit galleries: {název}`
+
+Po změně v upload API (Lambda) znovu nasaďte **Bootstrap AWS** nebo `bash scripts/deploy-upload-api.sh`.
+
 ## Troubleshooting
 
 | Chyba | Řešení |
@@ -117,5 +129,6 @@ Starší uploady s jednou složkou `photos/` a polem `photoKeys` v `meta.json` z
 
 - Nový příspěvek: PR `Upload: {nadpis}`
 - Úprava textu: PR `Edit text: {název}`
+- Úprava galerií: PR `Edit galleries: {název}`
 
 Sloučením PR se změny publikují.
