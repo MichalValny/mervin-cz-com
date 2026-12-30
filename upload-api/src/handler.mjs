@@ -197,6 +197,8 @@ function validateEditTextPayload(body) {
   const postSlug = String(body?.postSlug ?? '').trim();
   const text = String(body?.text ?? '').trim();
   const title = String(body?.title ?? '').trim();
+  const date = String(body?.date ?? '').trim();
+  const author = String(body?.author ?? '').trim();
 
   if (!postSlug) {
     return { error: 'Vyberte článek k úpravě.' };
@@ -210,6 +212,12 @@ function validateEditTextPayload(body) {
   if (!title) {
     return { error: 'Chybí název článku pro PR.' };
   }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return { error: 'Vyplňte platné datum článku.' };
+  }
+  if (author.length > 80) {
+    return { error: 'Jméno autora je příliš dlouhé (max. 80 znaků).' };
+  }
 
   return {
     value: {
@@ -217,6 +225,8 @@ function validateEditTextPayload(body) {
       postSlug,
       text,
       title,
+      date,
+      author,
     },
   };
 }
@@ -226,6 +236,8 @@ function validateNewPostPayload(body, config) {
   const categorySlug = String(body?.categorySlug ?? '').trim();
   const date = String(body?.date ?? '').trim();
   const text = String(body?.text ?? '').trim();
+  const authorRaw = String(body?.author ?? '').trim();
+  const author = authorRaw || 'Mervin';
   const galleries = normalizeGalleriesInput(body);
 
   if (!title || title.length < 3) {
@@ -239,6 +251,9 @@ function validateNewPostPayload(body, config) {
   }
   if (!text) {
     return { error: 'Vyplňte text článku.' };
+  }
+  if (author.length > 80) {
+    return { error: 'Jméno autora je příliš dlouhé (max. 80 znaků).' };
   }
   if (galleries.length === 0) {
     return { error: 'Přidejte alespoň jednu galerii.' };
@@ -283,6 +298,7 @@ function validateNewPostPayload(body, config) {
       title,
       categorySlug,
       date,
+      author,
       text,
       galleries: normalizedGalleries,
     },
@@ -427,6 +443,7 @@ async function handlePrepare(event, config) {
     title: validated.value.title,
     categorySlug: validated.value.categorySlug,
     date: validated.value.date,
+    author: validated.value.author,
     text: validated.value.text,
     galleries: [],
   };
@@ -535,7 +552,7 @@ async function handleComplete(event, config) {
 
   let message = 'Příspěvek byl odeslán ke schválení. Po schválení se objeví na webu.';
   if (mode === 'edit-text') {
-    message = 'Úprava textu byla odeslána ke schválení. Po schválení se změna objeví na webu.';
+    message = 'Úprava článku byla odeslána ke schválení. Po schválení se změna objeví na webu.';
   } else if (mode === 'edit-galleries') {
     message = 'Úprava galerií byla odeslána ke schválení. Po schválení se změna objeví na webu.';
   }

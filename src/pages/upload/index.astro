@@ -14,7 +14,7 @@ const maxFiles = 200;
       <div class="upload-panel upload-panel--login" id="upload-login-panel">
         <div class="upload-brand">
           <img src={site.logo} alt={site.siteName} class="upload-logo" width="528" height="133" />
-          <p class="upload-lead">Přihlaste se pro nahrání nového příspěvku nebo úpravu textu.</p>
+          <p class="upload-lead">Přihlaste se pro nahrání nového příspěvku nebo úpravu článku.</p>
         </div>
 
         <form class="upload-form" id="upload-login-form">
@@ -42,7 +42,7 @@ const maxFiles = 200;
             Nový příspěvek
           </button>
           <button type="button" class="upload-mode-tab" id="upload-tab-edit" role="tab" aria-selected="false">
-            Upravit text
+            Upravit článek
           </button>
           <button type="button" class="upload-mode-tab" id="upload-tab-edit-galleries" role="tab" aria-selected="false">
             Upravit galerie
@@ -72,6 +72,11 @@ const maxFiles = 200;
             </label>
 
             <label class="upload-field">
+              <span>Autor</span>
+              <input type="text" name="author" maxlength="80" placeholder="Mervin" value="Mervin" />
+            </label>
+
+            <label class="upload-field">
               <span>Text článku</span>
               <textarea name="text" rows="12" required placeholder="Napište text po odstavcích. Prázdný řádek = nový odstavec."></textarea>
             </label>
@@ -88,13 +93,21 @@ const maxFiles = 200;
 
           <div id="upload-edit-text-section" hidden>
             <p class="upload-edit-note">
-              Upraví se pouze text článku (soubor HTML). Rubrika, datum, nadpis a galerie zůstanou beze změny.
+              Upraví se text článku, autor a datum v metadatech. Rubrika, nadpis a galerie zůstanou beze změny (galerie upravte v záložce Upravit galerie).
             </p>
             <label class="upload-field">
               <span>Článek</span>
               <select name="editPostSlug" id="upload-edit-post-select" required>
                 <option value="">Vyberte článek…</option>
               </select>
+            </label>
+            <label class="upload-field">
+              <span>Datum</span>
+              <input type="date" name="editDate" id="upload-edit-date" />
+            </label>
+            <label class="upload-field">
+              <span>Autor</span>
+              <input type="text" name="editAuthor" id="upload-edit-author" maxlength="80" placeholder="Volitelné — zobrazí se na webu" />
             </label>
             <label class="upload-field">
               <span>Text článku</span>
@@ -186,6 +199,8 @@ const maxFiles = 200;
     const editPostSelect = document.getElementById('upload-edit-post-select');
     const editGalleriesPostSelect = document.getElementById('upload-edit-galleries-post-select');
     const editTextArea = document.getElementById('upload-edit-text');
+    const editDateInput = document.getElementById('upload-edit-date');
+    const editAuthorInput = document.getElementById('upload-edit-author');
     const existingGalleriesWrap = document.getElementById('upload-existing-galleries-wrap');
     const existingGalleryListEl = document.getElementById('upload-existing-gallery-list');
 
@@ -197,7 +212,7 @@ const maxFiles = 200;
     let editNewGalleryBlocks = [];
     /** @type {Set<string>} */
     let galleriesMarkedForDelete = new Set();
-    /** @type {Array<{ slug: string, title: string, date: string, localGalleries?: Array<{ slug: string, title: string }> }>} */
+    /** @type {Array<{ slug: string, title: string, date: string, author?: string, localGalleries?: Array<{ slug: string, title: string }> }>} */
     let postsList = [];
     let postsListLoaded = false;
 
@@ -491,6 +506,13 @@ const maxFiles = 200;
         editTextArea.required = isEditText;
         editTextArea.disabled = !isEditText;
       }
+      if (editDateInput instanceof HTMLInputElement) {
+        editDateInput.required = isEditText;
+        editDateInput.disabled = !isEditText;
+      }
+      if (editAuthorInput instanceof HTMLInputElement) {
+        editAuthorInput.disabled = !isEditText;
+      }
 
       renderGalleryBlocks();
       if (isEditGalleries) {
@@ -615,6 +637,21 @@ const maxFiles = 200;
       await loadPostsList();
     });
 
+    function fillEditArticleFieldsFromSelection() {
+      const slug = editPostSelect instanceof HTMLSelectElement ? editPostSelect.value.trim() : '';
+      const selected = postsList.find((post) => post.slug === slug);
+      if (editDateInput instanceof HTMLInputElement) {
+        editDateInput.value = selected?.date ?? '';
+      }
+      if (editAuthorInput instanceof HTMLInputElement) {
+        editAuthorInput.value = selected?.author ?? '';
+      }
+    }
+
+    editPostSelect?.addEventListener('change', () => {
+      fillEditArticleFieldsFromSelection();
+    });
+
     editGalleriesPostSelect?.addEventListener('change', () => {
       galleriesMarkedForDelete = new Set();
       renderExistingGalleries();
@@ -711,11 +748,17 @@ const maxFiles = 200;
           if (!text) {
             throw new Error('Vyplňte text článku.');
           }
+          const editDate = String(data.get('editDate') ?? '').trim();
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(editDate)) {
+            throw new Error('Vyplňte platné datum článku.');
+          }
           payload = {
             mode: 'edit-text',
             postSlug,
             text,
             title: selected.title,
+            date: editDate,
+            author: String(data.get('editAuthor') ?? '').trim(),
           };
         } else if (editorMode === 'edit-galleries') {
           const postSlug = String(data.get('editGalleriesPostSlug') ?? '').trim();
@@ -782,6 +825,7 @@ const maxFiles = 200;
             title: String(data.get('title') ?? '').trim(),
             categorySlug: String(data.get('categorySlug') ?? '').trim(),
             date: String(data.get('date') ?? '').trim(),
+            author: String(data.get('author') ?? '').trim() || 'Mervin',
             text: String(data.get('text') ?? '').trim(),
             galleries: galleryBlocks.map((block) => ({
               galleryTitle: block.galleryTitle.trim(),

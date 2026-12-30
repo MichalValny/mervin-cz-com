@@ -64,6 +64,15 @@ export function formatDateShort(dateStr: string): string {
   }).format(date);
 }
 
+export function formatPostMeta(post: { date: string; author?: string }): string {
+  const parts = [formatDate(post.date)];
+  const author = post.author?.trim();
+  if (author) {
+    parts.push(`Autor: ${author}`);
+  }
+  return parts.join(' · ');
+}
+
 const SITE_URL = 'https://www.mervin-cz.com';
 const LEGACY_WORDPRESS_UPLOAD = /\/wp-content\/uploads\//i;
 const WORDPRESS_PLACEHOLDER = /Will-You-Be-My-Best-Man\.png/i;

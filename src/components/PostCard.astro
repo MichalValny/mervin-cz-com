@@ -1,6 +1,6 @@
 ---
 import type { Post } from '../lib/types';
-import { decodeHtml, formatDate, getExcerpt, getPostImage } from '../lib/utils';
+import { decodeHtml, formatPostMeta, getExcerpt, getPostImage } from '../lib/utils';
 
 interface Props {
   post: Post;
@@ -27,7 +27,7 @@ const excerpt = getExcerpt(post, 120);
     <h3 class="post-card-title">
       <a href={post.path}>{decodeHtml(post.title)}</a>
     </h3>
-    <div class="post-card-meta">{formatDate(post.date)}</div>
+    <div class="post-card-meta">{formatPostMeta(post)}</div>
     {excerpt && <p class="post-card-excerpt">{excerpt}</p>}
   </div>
 </article>

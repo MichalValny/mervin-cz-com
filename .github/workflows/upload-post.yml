@@ -88,16 +88,16 @@ jobs:
           MODE="$(jq -r '.mode // "new-post"' upload-result.json)"
           BRANCH="upload/${SLUG}-${UPLOAD_ID}"
           if [ "$MODE" = "edit-text" ]; then
-            PR_TITLE="Edit text: ${TITLE}"
+            PR_TITLE="Edit article: ${TITLE}"
             BODY="$(printf '%s\n' \
-              "Automatická úprava textu od **${UPLOAD_AUTHOR}**." \
+              "Automatická úprava článku od **${UPLOAD_AUTHOR}**." \
               "" \
               "Článek: \`${SLUG}\`" \
               "Upload ID: \`${UPLOAD_ID}\`" \
               "" \
-              "Mění se pouze \`src/content/posts/${SLUG}.html\`." \
+              "Mění se \`src/content/posts/${SLUG}.html\` a \`src/data/posts.json\` (text, autor, datum, excerpt)." \
               "Po kontrole prosím sloučte tento PR. Deploy proběhne automaticky.")"
-            PATHS="src/content/posts/${SLUG}.html"
+            PATHS="src/content/posts/${SLUG}.html src/data/posts.json"
           elif [ "$MODE" = "edit-galleries" ]; then
             PR_TITLE="Edit galleries: ${TITLE}"
             BODY="$(printf '%s\n' \

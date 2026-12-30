@@ -1,6 +1,8 @@
 # Upload portal – setup
 
-Webové nahrávání příspěvků je na `/upload/`. Po přihlášení uživatel vybere režim **Nový příspěvek**, **Upravit text** nebo **Upravit galerie**; systém vytvoří **Pull Request** ke schválení.
+Webové nahrávání příspěvků je na `/upload/`. Po přihlášení uživatel vybere režim **Nový příspěvek**, **Upravit článek** nebo **Upravit galerie**; systém vytvoří **Pull Request** ke schválení.
+
+Každý článek v `src/data/posts.json` má volitelné pole **`author`** (zobrazí se na kartě a v detailu jako „Autor: …“ jen když je vyplněné). Nové příspěvky mají ve formuláři výchozí autora **Mervin**; starší články z WordPressu mají autora prázdného, dokud ho nevyplníte úpravou.
 
 ## Účty
 
@@ -86,7 +88,7 @@ Po aktualizaci `src/data/upload-api.json` (nebo nastavení `PUBLIC_UPLOAD_API_UR
 ## Tok dat – nový příspěvek
 
 1. Uživatel se přihlásí na `/upload/` a zvolí **Nový příspěvek**
-2. Vyplní metadata, jednu nebo více galerií (každá s vlastními fotkami)
+2. Vyplní metadata (včetně autora), jednu nebo více galerií (každá s vlastními fotkami)
 3. Frontend pošle metadata na API → dostane S3 presigned URL (`…/g1/`, `…/g2/`, …)
 4. Fotky se nahrají přímo do S3 (`uploads-staging/{uuid}/`)
 5. API spustí `repository_dispatch` **process-upload** → workflow `upload-post.yml`
@@ -95,14 +97,16 @@ Po aktualizaci `src/data/upload-api.json` (nebo nastavení `PUBLIC_UPLOAD_API_UR
 
 Starší uploady s jednou složkou `photos/` a polem `photoKeys` v `meta.json` zůstávají podporované.
 
-## Tok dat – úprava textu
+## Tok dat – úprava článku
 
-1. Režim **Upravit text** na `/upload/`
-2. Výběr článku ze seznamu (`/upload/posts-list.json`)
-3. API uloží `meta.json` s `mode: "edit-text"` (bez fotek)
+1. Režim **Upravit článek** na `/upload/`
+2. Výběr článku ze seznamu (`/upload/posts-list.json`, včetně `author` a `date`)
+3. Úprava textu, autora a data (API stále používá `mode: "edit-text"` v `meta.json`, bez fotek)
 4. `repository_dispatch` **process-edit** → stejný workflow, skript `scripts/process-edit.py`
-5. Přepíše pouze `src/content/posts/{slug}.html` — **nemění** `posts.json` ani galerie
-6. PR: `Edit text: {název}`
+5. Přepíše `src/content/posts/{slug}.html` a aktualizuje v `src/data/posts.json` excerpt, `author`, `date` a URL (`path`, `link`). Rubrika, nadpis a galerie zůstávají beze změny — galerie upravte v **Upravit galerie**.
+6. PR: `Edit article: {název}`
+
+**Poznámka:** změna data přesune článek na novou URL (`/rok/měsíc/den/slug/`). Stará adresa po deploy přestane fungovat, pokud nemáte redirect.
 
 ## Tok dat – úprava galerií
 
@@ -123,7 +127,7 @@ Po změně v upload API (Lambda) znovu nasaďte **Bootstrap AWS** nebo `bash scr
 | `Failed to fetch` / CORS při nahrávání fotek | S3 bucket nemá CORS pro `www.mervin-cz.com` — znovu spusťte **Bootstrap AWS** (nastaví CORS automaticky) |
 | `Požadavek selhal` / 502 na `/complete` | `UPLOAD_GITHUB_TOKEN` nemá scope `repo` / Contents — vytvořte nový PAT a znovu spusťte **Bootstrap AWS** |
 | `Nepodařilo se spojit s upload API` | Zkontrolujte `PUBLIC_UPLOAD_API_URL` a `src/data/upload-api.json` |
-| Prázdný seznam článků v úpravě textu | Spusťte build (`npm run build`) nebo `python3 scripts/generate-upload-posts-list.py` |
+| Prázdný seznam článků v úpravě článku | Spusťte build (`npm run build`) nebo `python3 scripts/generate-upload-posts-list.py` |
 
 ## Schvalování
 

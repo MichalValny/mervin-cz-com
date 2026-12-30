@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate public/upload/posts-list.json for the edit-text UI."""
+"""Generate public/upload/posts-list.json for the Upravit článek / galerie UI."""
 
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ def main() -> None:
             "slug": post["slug"],
             "title": decode_title(post.get("title", post["slug"])),
             "date": post.get("date", ""),
+            "author": str(post.get("author") or "").strip(),
             "localGalleries": [
                 {
                     "slug": str(gallery.get("slug") or "").strip(),
