@@ -212,7 +212,7 @@ const maxFiles = 200;
     let editNewGalleryBlocks = [];
     /** @type {Set<string>} */
     let galleriesMarkedForDelete = new Set();
-    /** @type {Array<{ slug: string, title: string, date: string, author?: string, localGalleries?: Array<{ slug: string, title: string }> }>} */
+    /** @type {Array<{ slug: string, title: string, date: string, author?: string, text?: string, localGalleries?: Array<{ slug: string, title: string }> }>} */
     let postsList = [];
     let postsListLoaded = false;
 
@@ -640,11 +640,21 @@ const maxFiles = 200;
     function fillEditArticleFieldsFromSelection() {
       const slug = editPostSelect instanceof HTMLSelectElement ? editPostSelect.value.trim() : '';
       const selected = postsList.find((post) => post.slug === slug);
+      if (!slug || !selected) {
+        if (editDateInput instanceof HTMLInputElement) editDateInput.value = '';
+        if (editAuthorInput instanceof HTMLInputElement) editAuthorInput.value = '';
+        if (editTextArea instanceof HTMLTextAreaElement) editTextArea.value = '';
+        return;
+      }
       if (editDateInput instanceof HTMLInputElement) {
-        editDateInput.value = selected?.date ?? '';
+        editDateInput.value = selected.date ?? '';
       }
       if (editAuthorInput instanceof HTMLInputElement) {
-        editAuthorInput.value = selected?.author ?? '';
+        const author = (selected.author ?? '').trim();
+        editAuthorInput.value = author || 'Mervin';
+      }
+      if (editTextArea instanceof HTMLTextAreaElement) {
+        editTextArea.value = selected.text ?? '';
       }
     }
 
