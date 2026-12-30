@@ -100,7 +100,7 @@ Starší uploady s jednou složkou `photos/` a polem `photoKeys` v `meta.json` z
 ## Tok dat – úprava článku
 
 1. Režim **Upravit článek** na `/upload/`
-2. Výběr článku ze seznamu (`/upload/posts-list.json`, včetně `author` a `date`)
+2. Výběr článku ze seznamu (`/upload/posts-list.json`, včetně `author`, `date` a `text` pro předvyplnění editoru)
 3. Úprava textu, autora a data (API stále používá `mode: "edit-text"` v `meta.json`, bez fotek)
 4. `repository_dispatch` **process-edit** → stejný workflow, skript `scripts/process-edit.py`
 5. Přepíše `src/content/posts/{slug}.html` a aktualizuje v `src/data/posts.json` excerpt, `author`, `date` a URL (`path`, `link`). Rubrika, nadpis a galerie zůstávají beze změny — galerie upravte v **Upravit galerie**.

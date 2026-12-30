@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import html as html_module
 import json
 import re
 import sys
@@ -28,6 +29,29 @@ def paragraphs_to_html(text: str) -> str:
     if not blocks:
         blocks = [text.strip()] if text.strip() else []
     return "\n\n".join(f"<p>{block.replace(chr(10), '<br>')}</p>" for block in blocks)
+
+
+def html_to_paragraphs(html_content: str) -> str:
+    """Reverse of paragraphs_to_html for upload edit prefill (plain paragraphs for textarea)."""
+    source = html_content.strip()
+    if not source:
+        return ""
+
+    paragraphs: list[str] = []
+    for match in re.finditer(r"<p\b[^>]*>(.*?)</p>", source, flags=re.IGNORECASE | re.DOTALL):
+        inner = match.group(1)
+        inner = re.sub(r"<br\s*/?>", "\n", inner, flags=re.IGNORECASE)
+        inner = re.sub(r"<[^>]+>", "", inner)
+        inner = html_module.unescape(inner.replace("\r\n", "\n").replace("\r", "\n"))
+        inner = inner.replace("\u00a0", " ").strip()
+        if inner:
+            paragraphs.append(inner)
+
+    if paragraphs:
+        return "\n\n".join(paragraphs)
+
+    plain = strip_html(source)
+    return html_module.unescape(plain)
 
 
 def strip_html(html: str) -> str:
